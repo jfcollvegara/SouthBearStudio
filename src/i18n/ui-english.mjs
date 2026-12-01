@@ -1,5 +1,11 @@
 // English editorial copy. Business prices and technical product rules do not change.
 export const uiEnglish = {
+  "Web oficial de la liga": "Official league website",
+  "Simracing y deportes electrónicos": "Sim racing and esports",
+  "Calendario, resultados y clasificaciones": "Calendar, results and standings",
+  "Gestión de pilotos y escuderías": "Driver and team management",
+  "Visitar la web de HyperDrive": "Visit the HyperDrive website",
+  "La web de HyperDrive League reúne el calendario, los resultados y las clasificaciones de HyperDrive y Academy. Pilotos y aficionados pueden seguir cada ronda y acceder a las retransmisiones. En el área privada, los responsables de las escuderías gestionan sus alineaciones, fichajes y presupuestos.": "The HyperDrive League website brings together the calendar, results and standings for HyperDrive and Academy. Drivers and fans can follow each round and watch the live broadcasts. In the private area, team principals manage their line-ups, transfers and budgets.",
   'Lunes a jueves': 'Monday to Thursday',
   'Viernes': 'Friday',
   'Sábado y domingo': 'Saturday and Sunday',

@@ -27,5 +27,25 @@ export const projects = [
     typefacesImage: '/proyectos/norda/fuentes_tipográficas.jpg',
     typefacesAlt: 'Fuentes tipográficas NØRDA: Roastie para los títulos y Geist para los textos.',
     conceptual: true
+  },
+  {
+    slug: 'hyperdrive',
+    title: 'HyperDrive League',
+    subtitle: 'Web oficial de la liga',
+    country: 'España',
+    year: '2026',
+    industry: 'Simracing y deportes electrónicos',
+    scope: [
+      'Diseño y desarrollo web',
+      'Calendario, resultados y clasificaciones',
+      'Gestión de pilotos y escuderías'
+    ],
+    description: 'La web de HyperDrive League reúne el calendario, los resultados y las clasificaciones de HyperDrive y Academy. Pilotos y aficionados pueden seguir cada ronda y acceder a las retransmisiones. En el área privada, los responsables de las escuderías gestionan sus alineaciones, fichajes y presupuestos.',
+    website: 'https://hyperdriveleague.github.io/',
+    websiteLabel: 'Visitar la web de HyperDrive',
+    cardImage: 'https://hyperdriveleague.github.io/images/logo/icon-512.png',
+    cardImageAlt: 'HyperDrive League',
+    hero: 'https://hyperdriveleague.github.io/images/hero/hero-hyperdrive.png',
+    heroAlt: 'HyperDrive League'
   }
 ];

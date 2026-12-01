@@ -61,6 +61,7 @@ const nordaPosts = project.slug === 'norda'
       </dl>
       <div class="sb-case__story">
         <p>{project.description}</p>
+        {project.website && <a class="sb-case__website" href={project.website}>{project.websiteLabel} <span aria-hidden="true">↗</span></a>}
         {project.conceptual && <span class="sb-case__note">Proyecto conceptual · SouthBear Studio</span>}
       </div>
     </section>
@@ -225,6 +226,7 @@ const nordaPosts = project.slug === 'norda'
     letter-spacing:-.012em;
     overflow-wrap:break-word;
   }
+  .sb-case__website { display:inline-block; margin-top:1.25rem; color:inherit; font-weight:600; text-decoration:underline; text-underline-offset:.2em; }
   .sb-case__note {
     display:block;
     margin-top:40px;

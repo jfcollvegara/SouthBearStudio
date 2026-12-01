@@ -1,5 +1,9 @@
 // English editorial copy. Business prices and technical product rules do not change.
 export const uiEnglish = {
+  'Lunes a jueves': 'Monday to Thursday',
+  'Viernes': 'Friday',
+  'Sábado y domingo': 'Saturday and Sunday',
+  'Cerrado': 'Closed',
   // Navigation, footer, general labels.
   'Inicio':'Home','Servicios':'Services','Proyectos':'Projects','Estudio':'Studio',
   'Contacto':'Contact','Presupuesto':'Get a quote','El estudio':'The studio',

@@ -1,0 +1,72 @@
+---
+const base = '/proyectos/vanesa-palenzuela/cinea/';
+const weights = [
+  ['Thin', 18, 949, 160, 44, 18, 10, 1101, 135, 811, 89],
+  ['extra-light', 17, 950, 276, 106, 23, 9, 1101, 251, 811, 89],
+  ['light', 16, 950, 392, 43, 24, 8, 1100, 368, 812, 88],
+  ['regular', 15, 950, 509, 72, 24, 7, 1100, 485, 812, 88],
+  ['medium', 14, 950, 625, 85, 18, 6, 1099, 601, 813, 89],
+  ['semi-bold', 13, 950, 743, 103, 17, 5, 1099, 718, 813, 88],
+  ['bold', 12, 950, 859, 43, 18, 4, 1099, 834, 813, 88],
+  ['extra-bold', 11, 950, 975, 107, 18, 3, 1098, 950, 814, 89]
+] as const;
+---
+<section class="cinea" id="cinea-sans" aria-label="Cinea Sans Font, tipografía secundaria">
+  <div class="board">
+    <svg class="panel" viewBox="0 0 850 1152" role="img" aria-labelledby="cinea-title cinea-description">
+      <title id="cinea-title">Cinea Sans Font · Tipografía secundaria</title>
+      <desc id="cinea-description">Cinea Sans es una tipografía de carácter contemporáneo, con trazos limpios y una estética minimalista que transmite claridad, equilibrio y modernidad. Su combinación con Stilson Display Condensed establece un contraste visual armonioso entre lo clásico y lo contemporáneo. Mientras la tipografía principal aporta elegancia, distinción y sofisticación, Cinea Sans proporciona ligereza y funcionalidad, reforzando la jerarquía visual sin restar protagonismo a la identidad principal. Juntas construyen un sistema tipográfico refinado, equilibrado y atemporal.</desc>
+      <image class="layer eight" style="--delay:4.7s" href={base+'2.png'} x="357" y="459" width="442" height="589" />
+      <image class="layer" href={base+'1.png'} x="105" y="104" width="694" height="944" />
+      <g class="layer" style="--delay:3.3s">
+        <image href={base+'21.png'} x="164" y="171" width="349" height="35" />
+        <image href={base+'19.png'} x="164" y="216" width="179" height="18" />
+      </g>
+      <image class="layer" style="--delay:4s" href={base+'20.png'} x="164" y="209" width="349" height="3" />
+      <image class="layer" style="--delay:5.8s" href={base+'descripcion.png'} x="151" y="299" width="551" height="626" />
+    </svg>
+    <svg class="samples" viewBox="850 0 1198 1152" role="img" aria-label="Belleza Terapéutica en ocho pesos, desde Thin hasta extra-bold">
+      {weights.map(([name, label, lx, ly, lw, lh, sample, x, y, w, h], index) => (
+        <g class="layer" style={`--delay:${0.1 + index * 0.36}s`}>
+          <title>{name} · Belleza Terapéutica</title>
+          <image href={base+label+'.png'} x={lx} y={ly} width={lw} height={lh} />
+          <image href={base+sample+'.png'} x={x} y={y} width={w} height={h} />
+        </g>
+      ))}
+    </svg>
+  </div>
+</section>
+<style>
+  .cinea { background: #B39053; scroll-margin-top: 75px; }
+  .board { display: grid; grid-template-columns: 850fr 1198fr; align-items: center; }
+  svg { display: block; width: 100%; height: auto; }
+  @media (max-width: 700px) and (orientation: portrait) {
+    .board { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .cinea[data-ready] .layer { opacity: 0; }
+    .cinea[data-playing] .layer { animation: fade .68s ease-out var(--delay, 0s) both; }
+    .cinea[data-playing] .eight {
+      transform-box: fill-box;
+      animation: reveal 1s ease-in-out var(--delay) both;
+    }
+  }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes reveal {
+    from { opacity: 0; clip-path: inset(0 0 0 100%); }
+    to { opacity: 1; clip-path: inset(0); }
+  }
+</style>
+<script>
+  const block = document.getElementById('cinea-sans');
+  if (block && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    block.dataset.ready = '';
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        block.dataset.playing = '';
+        observer.disconnect();
+      }
+    }, { threshold: 0.15 });
+    observer.observe(block);
+  }
+</script>

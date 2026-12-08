@@ -52,7 +52,12 @@ export const projects = [
     slug: 'vanesa-palenzuela',
     title: 'Vanesa Palenzuela',
     subtitle: 'Belleza Terapéutica',
-    description: 'Libro de marca de Vanesa Palenzuela · Belleza Terapéutica. Diseño de logotipo e identidad visual por SouthBear Studio.',
+    detailTitle: 'Vanesa Palenzela',
+    country: 'España',
+    year: '2026',
+    industry: 'Belleza y bienestar',
+    scope: ['Diseño de logotipo', 'Identidad visual', 'Libro de marca'],
+    description: 'La identidad visual de Vanesa Palenzuela reúne cuatro formas de abanico en un isotipo dorado. El nombre se compone en una tipografía de alto contraste y el descriptor «Belleza Terapéutica» se sitúa debajo, con letras espaciadas. El libro de marca presenta cómo conviven estos elementos sobre un fondo crema.',
     cardImage: '/proyectos/vanesa-palenzuela/portada.svg',
     cardImageAlt: 'Vanesa Palenzuela · Belleza Terapéutica'
   }

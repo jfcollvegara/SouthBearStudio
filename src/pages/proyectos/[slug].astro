@@ -23,7 +23,7 @@ const nordaPosts = project.slug === 'norda'
 ---
 <Base title={project.title+' — '+project.subtitle} description={project.description}>
   <main class="sb-case">
-    {project.slug === 'vanesa-palenzuela' ? <VanesaPortada /> : (<>
+    {project.slug === 'vanesa-palenzuela' ? <VanesaPortada /> : (
     <figure class="sb-case__hero">
       <img
         src={project.hero}
@@ -34,10 +34,10 @@ const nordaPosts = project.slug === 'norda'
         decoding="async"
         fetchpriority="high"
       />
-    </figure>
+    </figure>)}
     <section class="sb-case__information" aria-labelledby="sb-case-title">
       <div class="sb-case__identity">
-        <h1 id="sb-case-title">{project.title}</h1>
+        <h1 id="sb-case-title">{project.detailTitle || project.title}</h1>
       </div>
       <dl class="sb-case__facts">
         <div class="sb-case__fact">
@@ -95,7 +95,6 @@ const nordaPosts = project.slug === 'norda'
         ))}
       </div>
     )}
-    </>)}
   </main>
 </Base>
 <style>

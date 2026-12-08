@@ -1,0 +1,42 @@
+---
+import { readFileSync } from 'node:fs';
+const portada = readFileSync('public/proyectos/vanesa-palenzuela/portada.svg', 'utf8');
+---
+<section class="vp-portada" aria-label="Vanesa Palenzuela · Belleza Terapéutica">
+  <Fragment set:html={portada} />
+</section>
+<style>
+  .vp-portada { background:#f8f3ed; }
+  .vp-portada :global(svg) { display:block; width:100%; height:auto; }
+</style>
+<script is:inline>
+(() => {
+  const simbolo = document.getElementById('simbolo');
+  const abanicos = Array.from(simbolo.querySelectorAll('path'));
+  const textos = ['nombre', 'descriptor'].map(id => document.getElementById(id));
+  function reproducir() {
+    const capas = [simbolo, ...abanicos, ...textos];
+    capas.forEach(capa => capa.getAnimations().forEach(animacion => animacion.cancel()));
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const centro = 'translate(19.59557998196624px, -262.0287104264535px) scale(3.2)';
+    simbolo.animate([
+      {transform:centro, offset:0},
+      {transform:centro, offset:0.6, easing:'cubic-bezier(.45,0,.2,1)'},
+      {transform:'none', offset:1}
+    ], {duration:3000, fill:'both'});
+    for (const pieza of abanicos) {
+      const inicio = 'translate(' + pieza.dataset.x + 'px,' + pieza.dataset.y + 'px)';
+      pieza.animate([{transform:inicio}, {transform:'none'}],
+        {duration:1450, easing:'cubic-bezier(.28,.65,.25,1)', fill:'both'});
+      pieza.animate([{opacity:0}, {opacity:1}], {
+        duration:1450, easing:'ease-in-out', fill:'both'
+      });
+    }
+    textos.forEach((texto, indice) => texto.animate([{opacity:0},{opacity:1}], {
+      duration:800, delay:3000 + indice * 800, easing:'ease-in-out', fill:'both'
+    }));
+  }
+  
+  reproducir();
+})();
+</script>

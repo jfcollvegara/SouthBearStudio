@@ -47,5 +47,13 @@ export const projects = [
     cardImageAlt: 'HyperDrive League',
     hero: 'https://hyperdriveleague.github.io/images/hero/hero-hyperdrive.png',
     heroAlt: 'HyperDrive League'
+  },
+  {
+    slug: 'vanesa-palenzuela',
+    title: 'Vanesa Palenzuela',
+    subtitle: 'Belleza Terapéutica',
+    description: 'Libro de marca de Vanesa Palenzuela · Belleza Terapéutica. Diseño de logotipo e identidad visual por SouthBear Studio.',
+    cardImage: '/proyectos/vanesa-palenzuela/portada.svg',
+    cardImageAlt: 'Vanesa Palenzuela · Belleza Terapéutica'
   }
 ];

@@ -1,9 +1,9 @@
 ---
 const colores = [
-  { nombre: "Blanco porcelana", color: "sector24.png", nombreImg: "sector7.png", hex: "sector17.png", cmyk: "sector11.png", rgb: "sector8.png" },
-  { nombre: "Oro antiguo", color: "sector25.png", nombreImg: "sector6.png", hex: "sector18.png", cmyk: "sector12.png", rgb: "sector9.png" },
-  { nombre: "Marfil cálido", color: "sector26.png", nombreImg: "sector5.png", hex: "sector19.png", cmyk: "sector13.png", rgb: "sector10.png" },
-  { nombre: "Beige arena", color: "sector27.png", nombreImg: "sector4.png", hex: "sector20.png", cmyk: "sector22.png", rgb: "sector23.png" }
+  { nombre: "Blanco porcelana", color: "sector24.png", nombreImg: "sector7.png", hex: "sector17.png", hexTexto: "F5F3ED", cmyk: "sector11.png", cmykTexto: "0 1 3 4", rgb: "sector8.png", rgbTexto: "245 243 237" },
+  { nombre: "Oro antiguo", color: "sector25.png", nombreImg: "sector6.png", hex: "sector18.png", hexTexto: "B39154", cmyk: "sector12.png", cmykTexto: "0 19 53 30", rgb: "sector9.png", rgbTexto: "179 145 84" },
+  { nombre: "Marfil cálido", color: "sector26.png", nombreImg: "sector5.png", hex: "sector19.png", hexTexto: "E4DECE", cmyk: "sector13.png", cmykTexto: "0 3 10 11", rgb: "sector10.png", rgbTexto: "228 222 206" },
+  { nombre: "Beige arena", color: "sector27.png", nombreImg: "sector4.png", hex: "sector20.png", hexTexto: "D3C9B4", cmyk: "sector22.png", cmykTexto: "0 5 15 17", rgb: "sector23.png", rgbTexto: "211 201 180" }
 ];
 const base = "/proyectos/vanesa-palenzuela/";
 const etiquetas = [
@@ -29,7 +29,7 @@ const textosAlternativos = [
                 <img
                   class="vp-paleta-valor"
                   src={base + color[etiqueta.clase]}
-                  alt={etiqueta.clase === "hex" ? `HEX ${color.nombre}` : etiqueta.clase.toUpperCase()}
+                  alt={`${etiqueta.nombre} ${color[etiqueta.clase + "Texto"]}`}
                 />
               </div>
             ))}
@@ -50,8 +50,7 @@ const textosAlternativos = [
 <style>
   .vp-paleta {
     --vp-nav-height: 75px;
-    --asset-scale: .54;
-    position: relative;
+        position: relative;
     box-sizing: border-box;
     min-height: 100svh;
     padding-top: var(--vp-nav-height);
@@ -101,16 +100,13 @@ const textosAlternativos = [
     top: 2.1%;
     left: 50%;
     display: block;
-    width: calc(var(--w, 112) * var(--asset-scale) * 1px);
+    width: 60px;
     height: auto;
     max-width: 88%;
     transform: translateX(-50%);
   }
 
-  .vp-paleta-franja:nth-child(1) .vp-paleta-nombre { --w: 111; }
-  .vp-paleta-franja:nth-child(2) .vp-paleta-nombre { --w: 112; }
-  .vp-paleta-franja:nth-child(3) .vp-paleta-nombre { --w: 85; }
-  .vp-paleta-franja:nth-child(4) .vp-paleta-nombre { --w: 112; }
+  .vp-paleta-franja:nth-child(3) .vp-paleta-nombre { width: 46px; }
 
   .vp-paleta-datos {
     position: absolute;
@@ -146,12 +142,12 @@ const textosAlternativos = [
     max-width: 100%;
   }
 
-  .vp-paleta-hex .vp-paleta-valor { width: calc(180px * var(--asset-scale)); }
-  .vp-paleta-cmyk .vp-paleta-valor { width: calc(205px * var(--asset-scale)); }
-  .vp-paleta-rgb .vp-paleta-valor { width: calc(235px * var(--asset-scale)); }
-  .vp-paleta-hex .vp-paleta-etiqueta { width: calc(48px * var(--asset-scale)); }
-  .vp-paleta-cmyk .vp-paleta-etiqueta { width: calc(65px * var(--asset-scale)); }
-  .vp-paleta-rgb .vp-paleta-etiqueta { width: calc(46px * var(--asset-scale)); }
+  .vp-paleta-hex .vp-paleta-valor { width: 97px; }
+  .vp-paleta-cmyk .vp-paleta-valor { width: 111px; }
+  .vp-paleta-rgb .vp-paleta-valor { width: 127px; }
+  .vp-paleta-hex .vp-paleta-etiqueta { width: 26px; }
+  .vp-paleta-cmyk .vp-paleta-etiqueta { width: 35px; }
+  .vp-paleta-rgb .vp-paleta-etiqueta { width: 25px; }
 
   .vp-paleta-editorial {
     position: relative;
@@ -173,7 +169,7 @@ const textosAlternativos = [
     top: 9.5%;
     left: 20.6%;
     display: block;
-    width: calc(1267px * var(--asset-scale));
+    width: 684px;
     height: auto;
     max-width: 78%;
   }
@@ -183,7 +179,7 @@ const textosAlternativos = [
     top: 25.3%;
     left: 20.6%;
     display: block;
-    width: calc(1270px * var(--asset-scale));
+    width: 686px;
     height: auto;
     max-width: 78%;
   }
@@ -193,7 +189,7 @@ const textosAlternativos = [
     bottom: 5.3%;
     left: 20.6%;
     display: block;
-    width: calc(1265px * var(--asset-scale));
+    width: 683px;
     height: auto;
     max-width: 78%;
   }
@@ -238,7 +234,7 @@ const textosAlternativos = [
   }
 
   @media (max-width: 850px) {
-    .vp-paleta { --vp-nav-height: 66px; --asset-scale: .3; }
+     .vp-paleta { --vp-nav-height: 66px; }
     .vp-paleta-vista { grid-template-columns: 1fr; grid-template-rows: 40% 60%; min-height: 0; }
     .vp-paleta-muestras { grid-row: 1; }
     .vp-paleta-editorial { grid-row: 2; }
@@ -262,14 +258,13 @@ const textosAlternativos = [
     .vp-paleta-rgb .vp-paleta-etiqueta { width: 25%; }
     .vp-paleta-editorial { overflow: hidden; }
     .vp-paleta-degradado { left: 15%; width: 85%; }
-    .vp-paleta-titulo { top: 8%; left: 5%; width: calc(1267px * var(--asset-scale)); max-width: 90%; }
-    .vp-paleta-descripcion { top: 28%; left: 5%; width: calc(1270px * var(--asset-scale)); max-width: 90%; }
-    .vp-paleta-lema { bottom: 4%; left: 5%; width: calc(1265px * var(--asset-scale)); max-width: 90%; }
+    .vp-paleta-titulo { top: 8%; left: 5%; width: 380px; max-width: 90%; }
+    .vp-paleta-descripcion { top: 28%; left: 5%; width: 381px; max-width: 90%; }
+    .vp-paleta-lema { bottom: 4%; left: 5%; width: 380px; max-width: 90%; }
   }
 
   @media (max-width: 420px) {
-    .vp-paleta { --asset-scale: .26; }
-    .vp-paleta-vista { grid-template-rows: 38% 62%; }
+        .vp-paleta-vista { grid-template-rows: 38% 62%; }
     .vp-paleta-nombre { height: 27%; }
     .vp-paleta-datos { bottom: 4%; }
     .vp-paleta-fila { min-height: 10px; }
@@ -284,9 +279,9 @@ const textosAlternativos = [
     .vp-paleta-vista { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr; min-height: 0; }
     .vp-paleta-muestras { grid-row: auto; }
     .vp-paleta-editorial { grid-row: auto; }
-    .vp-paleta-nombre { width: calc(var(--w, 112) * var(--asset-scale) * 1px); height: auto; }
+    .vp-paleta-nombre { width: 60px; height: auto; }
     .vp-paleta-datos { bottom: 3%; }
-    .vp-paleta-titulo { top: 8%; }
+     .vp-paleta-titulo { top: 8%; }
     .vp-paleta-descripcion { top: 25%; }
   }
 

@@ -6,55 +6,55 @@ const trazados = [
   "M2166.563 1371.091 C2286.027 1383.867 2384.616 1468.511 2384.616 1582.142 C2384.616 1695.774 2286.027 1780.418 2166.563 1793.194 C2136.049 1665.385 2051.884 1600.696 1928.505 1582.142 C2051.884 1563.588 2136.049 1498.899 2166.563 1371.091 Z"
 ];
 const nodos = [[1472.394,1582.142],[2384.616,1582.142],[1928.505,1208.051],[1928.505,1956.233],[1690.447,1371.091],[2166.563,1371.091],[1690.447,1793.194],[2166.563,1793.194],[1928.505,1582.142]];
-// Circunferencias por los extremos y el punto medio de cada medio tramo Bézier.
+// Arcos por los extremos de cada tramo, con barridos en múltiplos de cinco grados.
 const arcos = [
   {
-    "cx": 402.38211,
-    "cy": 559.08597,
-    "radio": 267.00196,
-    "inicio": -95.467472,
-    "giro": -36.707774,
-    "d": "M376.9420 293.2988 A267.00196 267.00196 0 0 0 223.1169 361.2122"
+    "cx": 407.72634,
+    "cy": 571.19094,
+    "radio": 279.59206,
+    "inicio": -96.321339,
+    "giro": -35,
+    "d": "M376.942 293.2988 A279.59206 279.59206 0 0 0 223.1169 361.2122"
   },
   {
-    "cx": 353.94152,
-    "cy": 505.88837,
-    "radio": 195.05454,
-    "inicio": -132.121733,
-    "giro": -47.617315,
-    "d": "M223.1169 361.2122 A195.05454 195.05454 0 0 0 158.8890 505.0000"
+    "cx": 345.17992,
+    "cy": 501.97469,
+    "radio": 186.31548,
+    "inicio": -130.930386,
+    "giro": -50,
+    "d": "M223.1169 361.2122 A186.31548 186.31548 0 0 0 158.889 505"
   },
   {
-    "cx": 350.49833,
-    "cy": -30.76003,
-    "radio": 325.13592,
-    "inicio": 85.334918,
-    "giro": -29.848824,
-    "d": "M376.9420 293.2988 A325.13592 325.13592 0 0 0 534.7224 237.1483"
+    "cx": 351.05394,
+    "cy": -29.19868,
+    "radio": 323.53488,
+    "inicio": 85.410498,
+    "giro": -30,
+    "d": "M376.942 293.2988 A323.53488 323.53488 0 0 0 534.7224 237.1483"
   },
   {
-    "cx": 463.88253,
-    "cy": 100.49352,
-    "radio": 153.92469,
-    "inicio": 62.598431,
-    "giro": -51.639119,
-    "d": "M534.7224 237.1483 A153.92469 153.92469 0 0 0 615.0000 129.7564"
+    "cx": 459.70986,
+    "cy": 97.37442,
+    "radio": 158.63045,
+    "inicio": 61.778852,
+    "giro": -50,
+    "d": "M534.7224 237.1483 A158.63045 158.63045 0 0 0 615 129.7564"
   },
   {
-    "cx": 640.31919,
-    "cy": 239.97587,
-    "radio": 268.72081,
-    "inicio": 168.554703,
-    "giro": -36.737133,
-    "d": "M376.9420 293.2988 A268.72081 268.72081 0 0 0 461.1466 440.2459"
+    "cx": 652.07263,
+    "cy": 233.24091,
+    "radio": 281.60933,
+    "inicio": 167.686143,
+    "giro": -35,
+    "d": "M376.942 293.2988 A281.60933 281.60933 0 0 0 461.1466 440.2459"
   },
   {
-    "cx": 649.58428,
-    "cy": 207.67712,
-    "radio": 299.32753,
-    "inicio": 129.015948,
-    "giro": -32.38118,
-    "d": "M461.1466 440.2459 A299.32753 299.32753 0 0 0 615.0000 505.0000"
+    "cx": 658.9061,
+    "cy": 185.5286,
+    "radio": 322.47437,
+    "inicio": 127.825341,
+    "giro": -30,
+    "d": "M461.1466 440.2459 A322.47437 322.47437 0 0 0 615 505"
   }
 ];
 const numero = (n: number) => n.toLocaleString('es-ES',{minimumFractionDigits:1, maximumFractionDigits:1});
@@ -65,7 +65,7 @@ const numero = (n: number) => n.toLocaleString('es-ES',{minimumFractionDigits:1,
     <h2 id="vp-plano-titulo">Construcción <br/>del isotipo</h2>
     <p>Tomamos el ancho como 100 unidades. Seis arcos de compás aproximan las curvas de un cuarto del isotipo. Al reflejar ese cuarto sobre los dos ejes aparece la figura completa.</p>
     <table aria-label="Medidas aproximadas de los arcos"><thead><tr><th>Arco</th><th>Radio</th><th>Barrido</th></tr></thead>
-      <tbody>{arcos.map((a,i) => <tr><th scope="row">C{i+1}</th><td>{numero(a.radio / 9.12222)} u</td><td>{numero(Math.abs(a.giro))}°</td></tr>)}</tbody>
+      <tbody>{arcos.map((a,i) => <tr><th scope="row">C{i+1}</th><td>{numero(a.radio / 9.12222)} u</td><td>{Math.abs(a.giro)}°</td></tr>)}</tbody>
     </table>
   </header>
   <svg class="dibujo" viewBox="0 -125 1240 1135" role="img" aria-label="Plano del isotipo con los nodos de sus cuatro piezas, sus dos ejes de simetría y las cotas relativas del trazado">

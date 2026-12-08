@@ -6,18 +6,88 @@ const trazados = [
   "M2166.563 1371.091 C2286.027 1383.867 2384.616 1468.511 2384.616 1582.142 C2384.616 1695.774 2286.027 1780.418 2166.563 1793.194 C2136.049 1665.385 2051.884 1600.696 1928.505 1582.142 C2051.884 1563.588 2136.049 1498.899 2166.563 1371.091 Z"
 ];
 const nodos = [[1472.394,1582.142],[2384.616,1582.142],[1928.505,1208.051],[1928.505,1956.233],[1690.447,1371.091],[2166.563,1371.091],[1690.447,1793.194],[2166.563,1793.194],[1928.505,1582.142]];
+// Circunferencias por los extremos y el punto medio de cada medio tramo Bézier.
+const arcos = [
+  {
+    "cx": 402.38211,
+    "cy": 559.08597,
+    "radio": 267.00196,
+    "inicio": -95.467472,
+    "giro": -36.707774,
+    "d": "M376.9420 293.2988 A267.00196 267.00196 0 0 0 223.1169 361.2122"
+  },
+  {
+    "cx": 353.94152,
+    "cy": 505.88837,
+    "radio": 195.05454,
+    "inicio": -132.121733,
+    "giro": -47.617315,
+    "d": "M223.1169 361.2122 A195.05454 195.05454 0 0 0 158.8890 505.0000"
+  },
+  {
+    "cx": 350.49833,
+    "cy": -30.76003,
+    "radio": 325.13592,
+    "inicio": 85.334918,
+    "giro": -29.848824,
+    "d": "M376.9420 293.2988 A325.13592 325.13592 0 0 0 534.7224 237.1483"
+  },
+  {
+    "cx": 463.88253,
+    "cy": 100.49352,
+    "radio": 153.92469,
+    "inicio": 62.598431,
+    "giro": -51.639119,
+    "d": "M534.7224 237.1483 A153.92469 153.92469 0 0 0 615.0000 129.7564"
+  },
+  {
+    "cx": 640.31919,
+    "cy": 239.97587,
+    "radio": 268.72081,
+    "inicio": 168.554703,
+    "giro": -36.737133,
+    "d": "M376.9420 293.2988 A268.72081 268.72081 0 0 0 461.1466 440.2459"
+  },
+  {
+    "cx": 649.58428,
+    "cy": 207.67712,
+    "radio": 299.32753,
+    "inicio": 129.015948,
+    "giro": -32.38118,
+    "d": "M461.1466 440.2459 A299.32753 299.32753 0 0 0 615.0000 505.0000"
+  }
+];
+const numero = (n: number) => n.toLocaleString('es-ES',{minimumFractionDigits:1, maximumFractionDigits:1});
 ---
 <section class="recorrido" id="construccion-del-isotipo" aria-labelledby="vp-plano-titulo">
   <div class="plano">
   <header>
     <h2 id="vp-plano-titulo">Construcción <br/>del isotipo</h2>
-    <p>Los cuatro abanicos se encuentran en el centro. Las cotas toman el ancho del isotipo como 100 unidades. Los ángulos indican la inclinación de la tangente respecto a la horizontal en dos puntos de la curva.</p>
+    <p>Tomamos el ancho como 100 unidades. Seis arcos de compás aproximan las curvas de un cuarto del isotipo. Al reflejar ese cuarto sobre los dos ejes aparece la figura completa.</p>
+    <table aria-label="Medidas aproximadas de los arcos"><thead><tr><th>Arco</th><th>Radio</th><th>Barrido</th></tr></thead>
+      <tbody>{arcos.map((a,i) => <tr><th scope="row">C{i+1}</th><td>{numero(a.radio / 9.12222)} u</td><td>{numero(Math.abs(a.giro))}°</td></tr>)}</tbody>
+    </table>
   </header>
-  <svg class="dibujo" viewBox="0 0 1240 1010" role="img" aria-label="Plano del isotipo con los nodos de sus cuatro piezas, sus dos ejes de simetría y las cotas relativas del trazado">
+  <svg class="dibujo" viewBox="0 -125 1240 1135" role="img" aria-label="Plano del isotipo con los nodos de sus cuatro piezas, sus dos ejes de simetría y las cotas relativas del trazado">
     <g class="guias" fill="none" stroke="currentColor">
       <path d="M56 505 H1165 M615 65 V950" stroke-dasharray="19 9 3 9"/>
       <path d="M159 131 H1071 V879 H159 Z M377 131 V879 M853 131 V879 M159 294 H1071 M159 716 H1071" stroke-dasharray="5 8" opacity=".58"/>
       <path d="M159 112 V75 M1071 112 V75 M159 91 H1071 M150 100 l18 -18 M1062 100 l18 -18 M1093 131 H1140 M1093 879 H1140 M1124 131 V879 M1115 140 l18 -18 M1115 888 l18 -18"/>
+    </g>
+    <g class="cuadrante" fill="none" stroke="#99763e" stroke-width="8" stroke-linecap="round">
+      {arcos.map(a => <path d={a.d} pathLength="1" />)}
+    </g>
+    <g class="reflejos" fill="none" stroke="#99763e" stroke-width="8" stroke-linecap="round">
+      {['translate(1230 0) scale(-1 1)','translate(0 1010) scale(1 -1)','translate(1230 1010) scale(-1 -1)'].map(t => <g transform={t}>{arcos.map(a => <path d={a.d} pathLength="1" />)}</g>)}
+    </g>
+    <g class="compases" fill="none" stroke="#6b6656" stroke-width="1.6">
+      {arcos.map((a,i) => <g data-inicio={a.inicio} data-giro={a.giro} transform={`translate(${a.cx} ${a.cy})`} opacity="0">
+        <line x2={a.radio} transform={`rotate(${a.inicio})`} stroke-dasharray="6 6" />
+        <path d={`M${35*Math.cos(a.inicio*Math.PI/180)} ${35*Math.sin(a.inicio*Math.PI/180)} A35 35 0 0 0 ${35*Math.cos((a.inicio+a.giro)*Math.PI/180)} ${35*Math.sin((a.inicio+a.giro)*Math.PI/180)}`} />
+        <g class="brazo"><line x2={a.radio}/><circle cx={a.radio} r="5" fill="#99763e"/></g>
+        <circle r="5" fill="#f8f3ed"/><path d="M-10 0 H10 M0 -10 V10"/>
+        <text x="12" y="-13" fill="#514835" stroke="none" class="cotas">C{i+1}</text>
+      </g>)}
     </g>
     <g transform="translate(615 505) scale(1 1.003081) translate(-1928.505 -1582.142)">
       <g class="contorno" fill="none" stroke="#99763e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
@@ -32,10 +102,6 @@ const nodos = [[1472.394,1582.142],[2384.616,1582.142],[1928.505,1208.051],[1928
       <text transform="translate(1160 505) rotate(-90)">≈ 82 u</text>
     </g>
     <g class="detalle">
-      <g class="angulos">
-        <g transform="translate(615 505)"><path d="M154 0 H0 L152.28 22.97 M95 0 A95 95 0 0 1 93.94 14.17"/><text x="131" y="49">8,6°</text></g>
-        <g transform="translate(376.942 293.299)"><path d="M100 0 H0 L23.15 97.28 M50 0 A50 50 0 0 1 11.58 48.64"/><text x="60" y="58">76,6°</text></g>
-      </g>
       <g class="guias" fill="none" stroke="currentColor">
         <path d="M377 905 V949 M853 905 V949 M377 930 H853 M370 937 l14 -14 M846 937 l14 -14"/>
       </g>
@@ -53,6 +119,12 @@ const nodos = [[1472.394,1582.142],[2384.616,1582.142],[1928.505,1208.051],[1928
   .dibujo { display:block; width:100%; height:auto; max-height:72svh; }
   .guias { stroke-width:1; color:#92826b; }
   .cotas, .angulos text { font:24px ui-monospace,monospace; }
+  table { margin-top:1.2em; border-collapse:collapse; width:min(100%,25rem); font:clamp(.75rem,1vw,1.05rem) ui-monospace,monospace; font-variant-numeric:tabular-nums; }
+  th, td { padding:.23em .4em; text-align:right; } th:first-child {text-align:left;}
+  thead {border-bottom:1px solid #b4915366;}
+  tr.seleccionado {background:#b4915326;color:#4d371a;}
+  @media(max-width:700px) { table { margin-top:.5em; } th,td {padding:.1em .3em;} .plano p {font-size:.84rem;} }
+  @media (max-height:600px) and (orientation:portrait) { .plano p {display:none;} .plano .dibujo {max-height:45svh;} }
   .angulos path { fill:none; stroke:#785830; stroke-width:1.6; }
   .angulos text { fill:#674b26; }
   @media(max-width:700px) {
@@ -79,6 +151,10 @@ const nodos = [[1472.394,1582.142],[2384.616,1582.142],[1928.505,1208.051],[1928
     const tramo = document.getElementById('construccion-del-isotipo');
     const plano = tramo.querySelector('.plano');
     const piezas = [...plano.querySelectorAll('.contorno path')];
+    const arcos = [...plano.querySelectorAll('.cuadrante path')];
+    const copias = [...plano.querySelectorAll('.reflejos > g')];
+    const compases = [...plano.querySelectorAll('.compases > g')];
+    const filas = [...plano.querySelectorAll('tbody tr')];
     const guias = plano.querySelector('.guias');
     const nodos = plano.querySelector('.nodos');
     const detalle = plano.querySelector('.detalle');
@@ -95,13 +171,27 @@ const nodos = [[1472.394,1582.142],[2384.616,1582.142],[1928.505,1208.051],[1928
       const fase = (inicio, fin) => limitar((avance - inicio) / (fin - inicio));
       guias.style.opacity = 0.18 + 0.82 * fase(0, 0.13);
       cotas.style.opacity = fase(0.03, 0.17);
-      piezas.forEach((pieza, i) => {
-        const inicio = 0.12 + i * 0.14;
-        const fraccion = fase(inicio, inicio + 0.32);
-        pieza.style.strokeDasharray = '1';
-        pieza.style.strokeDashoffset = 1 - fraccion;
-        pieza.style.opacity = fraccion === 0 ? 0 : 1;
+      const original = fase(.92,.99);
+      const mostrarTrazo = (p, valor) => {
+        p.style.strokeDasharray = '1';
+        p.style.strokeDashoffset = 1 - valor;
+        p.style.opacity = valor > 0 ? 1 - original : 0;
+      };
+      arcos.forEach((arco,i) => {
+        const inicio = .06 + i * .105;
+        const fraccion = fase(inicio, inicio + .105);
+        mostrarTrazo(arco,fraccion);
+        const activo = avance >= inicio && avance < inicio + .105;
+        const compas = compases[i];
+        compas.style.opacity = activo ? 1 : 0;
+        filas[i].classList.toggle('seleccionado',activo);
+        if (activo) compas.querySelector('.brazo').setAttribute('transform','rotate(' + (Number(compas.dataset.inicio) + fraccion * Number(compas.dataset.giro)) + ')');
       });
+      copias.forEach((copia,i) => {
+        const fraccion = fase(.69 + i*.04,.82 + i*.04);
+        copia.querySelectorAll('path').forEach(p => mostrarTrazo(p,fraccion));
+      });
+      piezas.forEach(p => {p.style.opacity = original;});
       nodos.style.opacity = fase(0.68, 0.88);
       detalle.style.opacity = fase(0.79, 0.96);
     }

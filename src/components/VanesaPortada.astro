@@ -6,10 +6,11 @@ const portada = readFileSync('public/proyectos/vanesa-palenzuela/portada.svg', '
   <Fragment set:html={portada} />
 </section>
 <style>
-  .vp-portada { background:#f8f3ed; }
+  .vp-portada { background:#f8f3ed; --fade-edge:-38%; }
+  /* The cover supplies the cream background; the SVG carries the fading artwork. */
+  .vp-portada :global(svg > rect:first-of-type) { display:none; }
   @media (prefers-reduced-motion: no-preference) {
-    .vp-portada {
-      --fade-edge: -38%;
+    .vp-portada :global(svg) {
       -webkit-mask-image: linear-gradient(to bottom, transparent var(--fade-edge), black calc(var(--fade-edge) + 38%));
       mask-image: linear-gradient(to bottom, transparent var(--fade-edge), black calc(var(--fade-edge) + 38%));
     }

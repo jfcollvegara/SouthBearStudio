@@ -7,10 +7,11 @@ const trazados = [
 ];
 const nodos = [[1472.394,1582.142],[2384.616,1582.142],[1928.505,1208.051],[1928.505,1956.233],[1690.447,1371.091],[2166.563,1371.091],[1690.447,1793.194],[2166.563,1793.194],[1928.505,1582.142]];
 ---
-<section class="plano" id="construccion-del-isotipo" aria-labelledby="vp-plano-titulo">
+<section class="recorrido" id="construccion-del-isotipo" aria-labelledby="vp-plano-titulo">
+  <div class="plano">
   <header>
     <h2 id="vp-plano-titulo">Construcción <br/>del isotipo</h2>
-    <p>La hoja de ginkgo inspira cuatro formas de abanico. Las curvas se encuentran en el centro y se reflejan a ambos lados de los ejes horizontal y vertical.</p>
+    <p>Los cuatro abanicos se encuentran en el centro. Las cotas toman el ancho del isotipo como 100 unidades. Los ángulos indican la inclinación de la tangente respecto a la horizontal en dos puntos de la curva.</p>
   </header>
   <svg class="dibujo" viewBox="0 0 1240 1010" role="img" aria-label="Plano del isotipo con los nodos de sus cuatro piezas, sus dos ejes de simetría y las cotas relativas del trazado">
     <g class="guias" fill="none" stroke="currentColor">
@@ -30,34 +31,78 @@ const nodos = [[1472.394,1582.142],[2384.616,1582.142],[1928.505,1208.051],[1928
       <text x="615" y="71">100 u</text>
       <text transform="translate(1160 505) rotate(-90)">≈ 82 u</text>
     </g>
+    <g class="detalle">
+      <g class="angulos">
+        <g transform="translate(615 505)"><path d="M154 0 H0 L152.28 22.97 M95 0 A95 95 0 0 1 93.94 14.17"/><text x="131" y="49">8,6°</text></g>
+        <g transform="translate(376.942 293.299)"><path d="M100 0 H0 L23.15 97.28 M50 0 A50 50 0 0 1 11.58 48.64"/><text x="60" y="58">76,6°</text></g>
+      </g>
+      <g class="guias" fill="none" stroke="currentColor">
+        <path d="M377 905 V949 M853 905 V949 M377 930 H853 M370 937 l14 -14 M846 937 l14 -14"/>
+      </g>
+      <text class="cotas" x="615" y="966" fill="currentColor" text-anchor="middle">52,2 u</text>
+    </g>
   </svg>
+  </div>
 </section>
 <style>
-  .plano { color:#66563c; background-color:#f8f3ed; background-image:linear-gradient(to right,#b4915319 1px,transparent 1px),linear-gradient(to bottom,#b4915319 1px,transparent 1px); background-size:clamp(18px,2vw,40px) clamp(18px,2vw,40px); display:grid; grid-template-columns:30fr 70fr; gap:3%; align-items:center; box-sizing:border-box; min-height:56.25vw; padding:4% 5%; }
+  .recorrido { position:relative; background:#f8f3ed; }
+  .plano { color:#66563c; background-color:#f8f3ed; background-image:linear-gradient(to right,#b4915316 1px,transparent 1px),linear-gradient(to bottom,#b4915316 1px,transparent 1px); background-size:clamp(18px,2vw,40px) clamp(18px,2vw,40px); display:grid; grid-template-columns:30fr 70fr; gap:3%; align-items:center; box-sizing:border-box; padding:3% 5%; }
   header { min-width:0; }
   h2 { margin:0; color:#423825; font:inherit; font-size:clamp(2rem,4.2vw,5.6rem); font-weight:550; letter-spacing:-.055em; line-height:1.04; }
   p { max-width:32ch; margin:1.45em 0 0; font-size:clamp(1rem,1.15vw,1.5rem); line-height:1.55; }
-  .dibujo { display:block; width:100%; height:auto; }
-  .guias { stroke-width:1.8; color:#998a70; }
-  .cotas { font:24px ui-monospace,monospace; }
-  @media(max-width:700px) { .plano { grid-template-columns:1fr; gap:1rem; padding:3rem 5% 1.5rem; } h2 br {display:none} h2 br::after {content:" "} p {max-width:48ch} }
+  .dibujo { display:block; width:100%; height:auto; max-height:72svh; }
+  .guias { stroke-width:1; color:#92826b; }
+  .cotas, .angulos text { font:24px ui-monospace,monospace; }
+  .angulos path { fill:none; stroke:#785830; stroke-width:1.6; }
+  .angulos text { fill:#674b26; }
+  @media(max-width:700px) {
+    .plano { grid-template-columns:1fr; align-content:center; gap:1rem; padding:5% 4%; }
+    h2 br {display:none} p { max-width:48ch; font-size:.96rem; margin:.6em 0 0; }
+    .dibujo { max-height:53svh; }
+  }
   @media(prefers-reduced-motion:no-preference) {
-    .plano.en-vista .contorno path { animation:vp-trazar 1.65s ease-in-out both; }
-    .plano.en-vista .nodos { animation:vp-nodos .6s 1.2s both; }
-    @keyframes vp-trazar { from { stroke-dasharray:1; stroke-dashoffset:1; } to { stroke-dasharray:1; stroke-dashoffset:0; } }
-    @keyframes vp-nodos { from {opacity:0} to {opacity:1} }
+    .recorrido.activo { height:320svh; }
+    .activo .plano { position:sticky; top:0; height:100svh; padding-top:clamp(64px,9svh,110px); }
   }
 </style>
 <script is:inline>
   (() => {
-    const plano = document.getElementById('construccion-del-isotipo');
-    if (!('IntersectionObserver' in window)) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        plano.classList.add('en-vista');
-        observer.disconnect();
-      }
-    });
-    observer.observe(plano);
+    const tramo = document.getElementById('construccion-del-isotipo');
+    const plano = tramo.querySelector('.plano');
+    const piezas = [...plano.querySelectorAll('.contorno path')];
+    const guias = plano.querySelector('.guias');
+    const nodos = plano.querySelector('.nodos');
+    const detalle = plano.querySelector('.detalle');
+    const cotas = plano.querySelector('.cotas');
+    const movimiento = matchMedia('(prefers-reduced-motion: no-preference)');
+    const limitar = n => Math.max(0, Math.min(1, n));
+    let frame = 0;
+    function pintar() {
+      frame = 0;
+      const animar = movimiento.matches && window.innerHeight >= 330;
+      tramo.classList.toggle('activo', animar);
+      const recorrido = tramo.offsetHeight - plano.offsetHeight;
+      const avance = animar ? limitar(-tramo.getBoundingClientRect().top / Math.max(1, recorrido)) : 1;
+      const fase = (inicio, fin) => limitar((avance - inicio) / (fin - inicio));
+      guias.style.opacity = 0.18 + 0.82 * fase(0, 0.13);
+      cotas.style.opacity = fase(0.03, 0.17);
+      piezas.forEach((pieza, i) => {
+        const inicio = 0.12 + i * 0.14;
+        const fraccion = fase(inicio, inicio + 0.32);
+        pieza.style.strokeDasharray = '1';
+        pieza.style.strokeDashoffset = 1 - fraccion;
+        pieza.style.opacity = fraccion === 0 ? 0 : 1;
+      });
+      nodos.style.opacity = fase(0.68, 0.88);
+      detalle.style.opacity = fase(0.79, 0.96);
+    }
+    function actualizar() {
+      if (!frame) frame = requestAnimationFrame(pintar);
+    }
+    window.addEventListener('scroll', actualizar, { passive:true });
+    window.addEventListener('resize', actualizar);
+    window.addEventListener('pageshow', actualizar);
+    movimiento.addEventListener('change', actualizar);
+    pintar();
   })();
 </script>

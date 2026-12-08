@@ -37,7 +37,7 @@ const nordaPosts = project.slug === 'norda'
     </figure>)}
     <section class="sb-case__information" aria-labelledby="sb-case-title">
       <div class="sb-case__identity">
-        <h1 id="sb-case-title">{project.detailTitle || project.title}</h1>
+        <h1 id="sb-case-title">{project.titleLines ? project.titleLines.map(line => <span class="sb-case__title-line">{line}</span>) : project.title}</h1>
       </div>
       <dl class="sb-case__facts">
         <div class="sb-case__fact">
@@ -181,6 +181,7 @@ const nordaPosts = project.slug === 'norda'
     line-height:1.03;
     color:#050605;
   }
+  .sb-case__title-line { display:block; }
   .sb-case__facts {
     display:grid;
     gap:14px;

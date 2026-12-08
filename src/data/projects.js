@@ -52,12 +52,12 @@ export const projects = [
     slug: 'vanesa-palenzuela',
     title: 'Vanesa Palenzuela',
     subtitle: 'Belleza Terapéutica',
-    detailTitle: 'Vanesa Palenzela',
+    titleLines: ['Vanesa', 'Palenzuela'],
     country: 'España',
     year: '2026',
     industry: 'Belleza y bienestar',
-    scope: ['Diseño de logotipo', 'Identidad visual', 'Libro de marca'],
-    description: 'La identidad visual de Vanesa Palenzuela reúne cuatro formas de abanico en un isotipo dorado. El nombre se compone en una tipografía de alto contraste y el descriptor «Belleza Terapéutica» se sitúa debajo, con letras espaciadas. El libro de marca presenta cómo conviven estos elementos sobre un fondo crema.',
+    scope: ['Rediseño de marca', 'Diseño de logotipo', 'Libro de marca'],
+    description: 'Rediseñamos la marca de Vanesa Palenzuela para darle una expresión más sofisticada y acercar su imagen al trabajo que realiza en belleza terapéutica. El nuevo símbolo nace de la hoja de ginkgo biloba. Sus hojas se han utilizado tradicionalmente para aliviar la sensación de pesadez en las piernas asociada a molestias circulatorias leves. Su característica forma de abanico, repetida cuatro veces, da al logotipo un vínculo con el cuidado y el bienestar.',
     cardImage: '/proyectos/vanesa-palenzuela/portada.svg',
     cardImageAlt: 'Vanesa Palenzuela · Belleza Terapéutica'
   }

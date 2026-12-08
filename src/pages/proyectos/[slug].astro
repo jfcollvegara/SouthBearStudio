@@ -1,5 +1,6 @@
 ---
 import { existsSync } from 'node:fs';
+import VanesaComparativa from '../../components/VanesaComparativa.astro';
 import VanesaPortada from '../../components/VanesaPortada.astro';
 import Base from '../../layouts/Base.astro';
 import {projects} from '../../data/projects.js';
@@ -67,6 +68,7 @@ const nordaPosts = project.slug === 'norda'
         {project.conceptual && <span class="sb-case__note">Proyecto conceptual · SouthBear Studio</span>}
       </div>
     </section>
+    {project.slug === 'vanesa-palenzuela' && <VanesaComparativa />}
     {project.paletteImage && (
       <figure class="sb-case__palette">
         <img src={project.paletteImage} alt={project.paletteAlt||'Paleta cromática de '+project.title} width="2048" height="1152" loading="lazy" decoding="async" />

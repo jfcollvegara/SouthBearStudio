@@ -1,0 +1,36 @@
+---
+const carpeta = '/proyectos/vanesa-palenzuela/';
+---
+<section class="comparativa" aria-label="Comparación de la identidad original y el rediseño">
+  <figure class="original">
+    <figcaption>Antes</figcaption>
+    <svg viewBox="0 0 400 240" role="img" aria-label="Identidad anterior de Ponte a Punto, Centro de Belleza y Bienestar, con la firma Vanessa Palenzuela">
+      <defs>
+        <image id="vp-fachada" href={carpeta + 'fachada-original.webp'} width="680" height="418" />
+        <filter id="vp-tinta" color-interpolation-filters="sRGB">
+          <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1.65 0.6 0 0 -0.75"/>
+        </filter>
+      </defs>
+      <g filter="url(#vp-tinta)">
+        <svg x="146" y="12" width="108" height="120" viewBox="492 110 110 122"><use href="#vp-fachada"/></svg>
+        <svg x="27" y="145" width="346" height="53" viewBox="180 41 294 44"><use href="#vp-fachada"/></svg>
+        <svg x="151" y="203" width="98" height="30" viewBox="63 104 114 36"><use href="#vp-fachada"/></svg>
+      </g>
+    </svg>
+  </figure>
+  <figure class="nueva">
+    <figcaption>Ahora</figcaption>
+    <svg viewBox="610 490 2600 1470" role="img" aria-label="Nueva identidad de Vanesa Palenzuela, Belleza Terapéutica">
+      <image href={carpeta + 'portada.svg'} width="3840" height="2160" />
+    </svg>
+  </figure>
+</section>
+<style>
+  .comparativa { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); aspect-ratio:16/9; }
+  figure { position:relative; margin:0; display:grid; place-items:center; min-width:0; }
+  .original { color:white; background:#302764; }
+  .nueva { color:#665336; background:#f8f3ed; }
+  figcaption { position:absolute; top:6%; left:7%; font:inherit; font-size:clamp(.75rem,1.15vw,1.3rem); }
+  figure > svg { display:block; width:90%; height:auto; }
+  @media(max-width:600px) { .comparativa { aspect-ratio:4/3; } }
+</style>

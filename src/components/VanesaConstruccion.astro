@@ -1,0 +1,63 @@
+---
+const trazados = [
+  "M1690.447 1371.091 C1793.784 1366.943 1928.505 1280.311 1928.505 1208.051 C1928.505 1280.311 2063.227 1366.943 2166.563 1371.091 C2136.049 1498.899 2051.884 1563.588 1928.505 1582.142 C1805.126 1563.588 1720.961 1498.899 1690.447 1371.091 Z",
+  "M1690.447 1793.194 C1793.784 1797.341 1928.505 1883.973 1928.505 1956.233 C1928.505 1883.973 2063.227 1797.341 2166.563 1793.194 C2136.049 1665.385 2051.884 1600.696 1928.505 1582.142 C1805.126 1600.696 1720.961 1665.385 1690.447 1793.194 Z",
+  "M1690.447 1371.091 C1570.984 1383.867 1472.394 1468.511 1472.394 1582.142 C1472.394 1695.774 1570.984 1780.418 1690.447 1793.194 C1720.961 1665.385 1805.126 1600.696 1928.505 1582.142 C1805.126 1563.588 1720.961 1498.899 1690.447 1371.091 Z",
+  "M2166.563 1371.091 C2286.027 1383.867 2384.616 1468.511 2384.616 1582.142 C2384.616 1695.774 2286.027 1780.418 2166.563 1793.194 C2136.049 1665.385 2051.884 1600.696 1928.505 1582.142 C2051.884 1563.588 2136.049 1498.899 2166.563 1371.091 Z"
+];
+const nodos = [[1472.394,1582.142],[2384.616,1582.142],[1928.505,1208.051],[1928.505,1956.233],[1690.447,1371.091],[2166.563,1371.091],[1690.447,1793.194],[2166.563,1793.194],[1928.505,1582.142]];
+---
+<section class="plano" id="construccion-del-isotipo" aria-labelledby="vp-plano-titulo">
+  <header>
+    <h2 id="vp-plano-titulo">Construcción <br/>del isotipo</h2>
+    <p>La hoja de ginkgo inspira cuatro formas de abanico. Las curvas se encuentran en el centro y se reflejan a ambos lados de los ejes horizontal y vertical.</p>
+  </header>
+  <svg class="dibujo" viewBox="0 0 1240 1010" role="img" aria-label="Plano del isotipo con los nodos de sus cuatro piezas, sus dos ejes de simetría y las cotas relativas del trazado">
+    <g class="guias" fill="none" stroke="currentColor">
+      <path d="M56 505 H1165 M615 65 V950" stroke-dasharray="19 9 3 9"/>
+      <path d="M159 131 H1071 V879 H159 Z M377 131 V879 M853 131 V879 M159 294 H1071 M159 716 H1071" stroke-dasharray="5 8" opacity=".58"/>
+      <path d="M159 112 V75 M1071 112 V75 M159 91 H1071 M150 100 l18 -18 M1062 100 l18 -18 M1093 131 H1140 M1093 879 H1140 M1124 131 V879 M1115 140 l18 -18 M1115 888 l18 -18"/>
+    </g>
+    <g transform="translate(615 505) scale(1 1.003081) translate(-1928.505 -1582.142)">
+      <g class="contorno" fill="none" stroke="#99763e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+        {trazados.map(d => <path d={d} pathLength="1" />)}
+      </g>
+      <g class="nodos" fill="#f8f3ed" stroke="#816639" stroke-width="2.5">
+        {nodos.map(([cx,cy]) => <circle cx={cx} cy={cy} r="5.5"/>)}
+      </g>
+    </g>
+    <g class="cotas" fill="currentColor" text-anchor="middle">
+      <text x="615" y="71">100 u</text>
+      <text transform="translate(1160 505) rotate(-90)">≈ 82 u</text>
+    </g>
+  </svg>
+</section>
+<style>
+  .plano { color:#66563c; background-color:#f8f3ed; background-image:linear-gradient(to right,#b4915319 1px,transparent 1px),linear-gradient(to bottom,#b4915319 1px,transparent 1px); background-size:clamp(18px,2vw,40px) clamp(18px,2vw,40px); display:grid; grid-template-columns:30fr 70fr; gap:3%; align-items:center; box-sizing:border-box; min-height:56.25vw; padding:4% 5%; }
+  header { min-width:0; }
+  h2 { margin:0; color:#423825; font:inherit; font-size:clamp(2rem,4.2vw,5.6rem); font-weight:550; letter-spacing:-.055em; line-height:1.04; }
+  p { max-width:32ch; margin:1.45em 0 0; font-size:clamp(1rem,1.15vw,1.5rem); line-height:1.55; }
+  .dibujo { display:block; width:100%; height:auto; }
+  .guias { stroke-width:1.8; color:#998a70; }
+  .cotas { font:24px ui-monospace,monospace; }
+  @media(max-width:700px) { .plano { grid-template-columns:1fr; gap:1rem; padding:3rem 5% 1.5rem; } h2 br {display:none} h2 br::after {content:" "} p {max-width:48ch} }
+  @media(prefers-reduced-motion:no-preference) {
+    .plano.en-vista .contorno path { animation:vp-trazar 1.65s ease-in-out both; }
+    .plano.en-vista .nodos { animation:vp-nodos .6s 1.2s both; }
+    @keyframes vp-trazar { from { stroke-dasharray:1; stroke-dashoffset:1; } to { stroke-dasharray:1; stroke-dashoffset:0; } }
+    @keyframes vp-nodos { from {opacity:0} to {opacity:1} }
+  }
+</style>
+<script is:inline>
+  (() => {
+    const plano = document.getElementById('construccion-del-isotipo');
+    if (!('IntersectionObserver' in window)) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        plano.classList.add('en-vista');
+        observer.disconnect();
+      }
+    });
+    observer.observe(plano);
+  })();
+</script>

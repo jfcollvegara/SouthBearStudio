@@ -1,0 +1,96 @@
+---
+const before = '/proyectos/vanesa-palenzuela/Fachada%20del%20centro%20Ponte%20a%20Punto.png';
+const after = '/proyectos/vanesa-palenzuela/Fachada%20de%20Belleza%20Terap%C3%A9utica.png';
+---
+<section class="facade-change" data-facade-change aria-label="Cambio de fachada de Ponte a Punto a Vanesa Palenzuela">
+  <div class="facade-change__sticky">
+    <div class="facade-change__stage">
+      <img
+        class="facade-change__image facade-change__image--before"
+        src={before}
+        alt="Fachada original del centro Ponte a Punto"
+        width="1600"
+        height="1024"
+        loading="lazy"
+        decoding="async"
+      />
+      <img
+        class="facade-change__image facade-change__image--after"
+        src={after}
+        alt="Nueva fachada de Vanesa Palenzuela, Belleza Terapéutica"
+        width="1600"
+        height="1024"
+        loading="lazy"
+        decoding="async"
+        data-facade-after
+      />
+    </div>
+  </div>
+</section>
+<style>
+  .facade-change {
+    position: relative;
+    height: 185svh;
+    background: #f8f3ed;
+  }
+  .facade-change__sticky {
+    position: sticky;
+    top: 0;
+    display: grid;
+    width: 100%;
+    height: 100svh;
+    place-items: center;
+    overflow: hidden;
+    background: #f8f3ed;
+  }
+  .facade-change__stage {
+    position: relative;
+    width: 100%;
+    max-height: 84svh;
+  }
+  .facade-change__image {
+    display: block;
+    width: 100%;
+    max-height: 84svh;
+    height: auto;
+    object-fit: contain;
+  }
+  .facade-change__image--after {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    object-fit: contain;
+    will-change: opacity;
+  }
+  @media (max-width: 700px) {
+    .facade-change { height: 165svh; }
+    .facade-change__sticky { height: 100svh; }
+    .facade-change__stage, .facade-change__image { max-height: 72svh; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .facade-change { height: 120svh; }
+  }
+</style>
+<script>
+  const facadeBlock = document.querySelector('[data-facade-change]');
+  const facadeAfter = facadeBlock?.querySelector('[data-facade-after]');
+  if (facadeBlock && facadeAfter) {
+    let scrollFrame = 0;
+    const updateFacade = () => {
+      const bounds = facadeBlock.getBoundingClientRect();
+      const scrollRange = Math.max(1, facadeBlock.offsetHeight - window.innerHeight);
+      const progress = Math.min(1, Math.max(0, -bounds.top / scrollRange));
+      const fadeProgress = Math.min(1, Math.max(0, (progress - 0.08) / 0.72));
+      facadeAfter.style.opacity = fadeProgress.toFixed(3);
+      scrollFrame = 0;
+    };
+    const requestUpdate = () => {
+      if (!scrollFrame) scrollFrame = requestAnimationFrame(updateFacade);
+    };
+    window.addEventListener('scroll', requestUpdate, { passive: true });
+    window.addEventListener('resize', requestUpdate);
+    updateFacade();
+  }
+</script>

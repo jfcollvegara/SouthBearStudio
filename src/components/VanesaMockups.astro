@@ -1,0 +1,130 @@
+---
+const images = Array.from({ length: 8 }, (_, index) => {
+  const number = index + 1;
+  return { src: '/proyectos/vanesa-palenzuela/mockup-' + number + '.png', label: 'Mockup ' + number + ' de Vanesa Palenzuela' };
+});
+---
+<section class="vp-mockups" aria-label="Mockups de Vanesa Palenzuela" data-vp-mockups>
+  <div class="vp-rail" data-rail>
+    {images.map(({src, label}) => (
+      <button class="vp-slide" type="button" aria-label={'Ampliar ' + label} aria-haspopup="dialog">
+        <img src={src} alt={label} loading="lazy" decoding="async" />
+      </button>
+    ))}
+  </div>
+  <div class="vp-arrows" aria-label="Controles del carrusel">
+    <button type="button" data-prev aria-label="Imagen anterior" disabled>←</button>
+    <button type="button" data-next aria-label="Imagen siguiente">→</button>
+  </div>
+  <dialog class="vp-preview" aria-label="Mockup ampliado">
+    <form method="dialog"><button aria-label="Cerrar imagen ampliada" autofocus>×</button></form>
+    <img alt="" />
+  </dialog>
+</section>
+<style>
+  .vp-mockups { background: #f8f3ed; padding-block: clamp(36px, 7vw, 104px); }
+  .vp-rail {
+    --slide-width: min(72vw, 920px);
+    display: flex;
+    gap: clamp(12px, 2vw, 28px);
+    padding: 18px calc((100% - var(--slide-width)) / 2);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+    box-sizing: border-box;
+  }
+  .vp-rail::-webkit-scrollbar { display: none; }
+  .vp-slide {
+    flex: 0 0 var(--slide-width);
+    min-width: 0;
+    scroll-snap-align: center;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    cursor: zoom-in;
+  }
+  .vp-slide img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+    background: #efe7db;
+    opacity: .65;
+    transform: scale(.93);
+    transition: opacity .25s, transform .25s;
+  }
+  .vp-slide:first-child img, .vp-slide[data-current] img { opacity: 1; transform: none; }
+  .vp-rail[data-ready] .vp-slide:not([data-current]) img { opacity: .65; transform: scale(.93); }
+  .vp-arrows { display: flex; justify-content: center; gap: 16px; margin-top: 12px; }
+  .vp-arrows button, .vp-preview button {
+    width: 44px; height: 44px; border-radius: 50%; border: 1px solid currentColor;
+    background: #f8f3ed; color: #695638; font-size: 24px; cursor: pointer;
+  }
+  .vp-arrows button:disabled { opacity: .35; cursor: default; }
+  .vp-preview { padding: 0; border: 0; background: transparent; overflow: visible; max-width: 94vw; max-height: 86dvh; }
+  .vp-preview::backdrop { background: rgb(20 16 11 / .9); }
+  .vp-preview img { display: block; max-width: 94vw; max-height: 82dvh; object-fit: contain; }
+  .vp-preview form { position: absolute; right: 4px; top: 4px; margin: 0; }
+  @media (max-width: 700px) {
+    .vp-rail { --slide-width: 80vw; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .vp-slide img { transition: none; }
+  }
+</style>
+<script>
+  const block = document.querySelector<HTMLElement>('[data-vp-mockups]');
+  const rail = block?.querySelector<HTMLElement>('[data-rail]');
+  const preview = block?.querySelector('dialog');
+  const enlarged = preview?.querySelector('img');
+  const prev = block?.querySelector<HTMLButtonElement>('[data-prev]');
+  const next = block?.querySelector<HTMLButtonElement>('[data-next]');
+  if (rail && preview && enlarged && prev && next) {
+    const slides = Array.from(rail.querySelectorAll('button'));
+    let current = 0;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const bounds = rail.getBoundingClientRect();
+      const center = bounds.left + bounds.width / 2;
+      let nearest = Infinity;
+      slides.forEach((slide, index) => {
+        const rect = slide.getBoundingClientRect();
+        const distance = Math.abs(rect.left + rect.width / 2 - center);
+        if (distance < nearest) {
+          nearest = distance;
+          current = index;
+        }
+      });
+      slides.forEach((slide, index) => slide.toggleAttribute('data-current', index === current));
+      prev.disabled = current === 0;
+      next.disabled = current === slides.length - 1;
+    };
+    const move = (step: number) => {
+      const slide = slides[current + step];
+      if (!slide) return;
+      const rect = slide.getBoundingClientRect();
+      const bounds = rail.getBoundingClientRect();
+      const left = rect.left + rect.width / 2 - bounds.left - bounds.width / 2;
+      rail.scrollBy({ left, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    };
+    rail.dataset.ready = '';
+    update();
+    rail.addEventListener('scroll', () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    }, { passive: true });
+    prev.addEventListener('click', () => move(-1));
+    next.addEventListener('click', () => move(1));
+    slides.forEach((slide) => slide.addEventListener('click', () => {
+      const image = slide.querySelector('img');
+      if (!image) return;
+      enlarged.src = image.currentSrc || image.src;
+      enlarged.alt = image.alt;
+      preview.showModal();
+    }));
+    preview.addEventListener('click', (event) => {
+      if (event.target === preview) preview.close();
+    });
+  }
+</script>

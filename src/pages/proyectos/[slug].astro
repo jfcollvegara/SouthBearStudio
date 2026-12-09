@@ -1,4 +1,5 @@
 ---
+import VanesaMockups from '../../components/VanesaMockups.astro';
 import { existsSync } from 'node:fs';
 import VanesaConstruccion from '../../components/VanesaConstruccion.astro';
 import VanesaCinea from '../../components/VanesaCinea.astro';
@@ -103,6 +104,7 @@ const nordaPosts = project.slug === 'norda'
         ))}
       </div>
     )}
+    {project.slug === 'vanesa-palenzuela' && <VanesaMockups />}
   </main>
 </Base>
 <style>

@@ -6,7 +6,7 @@ const back = '/proyectos/vanesa-palenzuela/Tarjeta%20Visita%20Reverso%20Portfoli
   <div class="business-card__inner">
     <h2 id="business-card-title">Tarjeta de visita</h2>
     <div class="business-card__scene">
-      <div class="business-card__model" id="business-card-face" data-business-card data-face="front">
+      <div class="business-card__model" id="business-card-face" data-business-card style="--rotation: 0deg">
         <div class="business-card__face business-card__face--front">
           <img src={front} alt="Anverso de la tarjeta de visita de Vanesa Palenzuela" width="2000" height="1320" loading="lazy" decoding="async" />
         </div>
@@ -15,10 +15,10 @@ const back = '/proyectos/vanesa-palenzuela/Tarjeta%20Visita%20Reverso%20Portfoli
         </div>
       </div>
     </div>
-    <div class="business-card__controls" role="group" aria-label="Girar la tarjeta">
-      <button class="business-card__arrow" type="button" data-card-side="front" aria-label="Girar hacia el anverso" aria-controls="business-card-face">←</button>
+    <div class="business-card__controls" role="group" aria-label="Mantén pulsada una flecha para girar la tarjeta">
+      <button class="business-card__arrow" type="button" data-card-direction="-1" aria-label="Girar la tarjeta hacia la izquierda" aria-controls="business-card-face">←</button>
       <span class="business-card__status" aria-live="polite">Anverso</span>
-      <button class="business-card__arrow" type="button" data-card-side="back" aria-label="Girar hacia el reverso" aria-controls="business-card-face">→</button>
+      <button class="business-card__arrow" type="button" data-card-direction="1" aria-label="Girar la tarjeta hacia la derecha" aria-controls="business-card-face">→</button>
     </div>
   </div>
 </section>
@@ -29,7 +29,7 @@ const back = '/proyectos/vanesa-palenzuela/Tarjeta%20Visita%20Reverso%20Portfoli
     position: relative;
     overflow: hidden;
     padding: clamp(72px, 9vw, 148px) 24px clamp(86px, 10vw, 160px);
-    background: var(--paper);
+    background: #D3C9B4;
     color: #80643b;
   }
   .business-card__inner {
@@ -44,22 +44,36 @@ const back = '/proyectos/vanesa-palenzuela/Tarjeta%20Visita%20Reverso%20Portfoli
     text-transform: uppercase;
   }
   .business-card__scene {
+    position: relative;
+    z-index: 0;
     width: min(100%, 850px);
     margin-inline: auto;
     perspective: 1600px;
     perspective-origin: 50% 45%;
+    transform-style: preserve-3d;
+  }
+  .business-card__scene::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    left: 10%;
+    right: 10%;
+    bottom: -4%;
+    height: 8%;
+    border-radius: 50%;
+    background: rgb(48 35 17 / .3);
+    filter: blur(18px);
+    transform: translateZ(-32px);
+    pointer-events: none;
   }
   .business-card__model {
     position: relative;
+    z-index: 1;
     width: 100%;
     aspect-ratio: 2000 / 1320;
     transform-style: preserve-3d;
-    transform: rotateY(0deg) rotateX(2deg);
-    transition: transform 1.05s cubic-bezier(.2,.72,.24,1);
-    filter: drop-shadow(0 28px 25px rgb(52 37 15 / .24));
-  }
-  .business-card__model[data-face="back"] {
-    transform: rotateY(180deg) rotateX(2deg);
+    transform: rotateY(var(--rotation, 0deg)) rotateX(2deg);
+    will-change: transform;
   }
   .business-card__model::before {
     content: "";
@@ -124,6 +138,8 @@ const back = '/proyectos/vanesa-palenzuela/Tarjeta%20Visita%20Reverso%20Portfoli
     color: inherit;
     font: 300 30px/1 'Space Grotesk Variable', Arial, sans-serif;
     cursor: pointer;
+    touch-action: none;
+    user-select: none;
     transition: color .2s ease, background .2s ease, border-color .2s ease, transform .2s ease;
   }
   .business-card__arrow:hover {
@@ -131,6 +147,9 @@ const back = '/proyectos/vanesa-palenzuela/Tarjeta%20Visita%20Reverso%20Portfoli
     border-color: var(--gold);
     background: var(--gold);
     color: #fffaf2;
+  }
+  .business-card__arrow:active {
+    transform: scale(.96);
   }
   .business-card__arrow:focus-visible {
     outline: 2px solid currentColor;
@@ -145,24 +164,75 @@ const back = '/proyectos/vanesa-palenzuela/Tarjeta%20Visita%20Reverso%20Portfoli
   }
   @media (max-width: 600px) {
     .business-card { padding-inline: 20px; }
-    .business-card__model { filter: drop-shadow(0 16px 16px rgb(52 37 15 / .2)); }
+    .business-card__scene::before { filter: blur(12px); }
     .business-card__arrow { width: 42px; height: 42px; font-size: 26px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .business-card__model, .business-card__arrow { transition-duration: .01ms; }
   }
 </style>
 <script>
   const businessCard = document.querySelector('[data-business-card]');
   const businessCardStatus = document.querySelector('.business-card__status');
-  const businessCardButtons = document.querySelectorAll('[data-card-side]');
-  if (businessCard && businessCardStatus) {
+  const businessCardButtons = document.querySelectorAll('[data-card-direction]');
+
+  if (businessCard && businessCardStatus && businessCardButtons.length) {
+    let rotation = 0;
+    let activeDirection = 0;
+    let animationFrame = 0;
+    let previousTime = 0;
+    const degreesPerSecond = 135;
+
+    const updateStatus = () => {
+      const normalized = ((rotation % 360) + 360) % 360;
+      businessCardStatus.textContent = normalized > 90 && normalized < 270 ? 'Reverso' : 'Anverso';
+    };
+
+    const animate = (time) => {
+      if (!activeDirection) return;
+      if (previousTime) {
+        const elapsed = Math.min((time - previousTime) / 1000, 0.05);
+        rotation += activeDirection * degreesPerSecond * elapsed;
+        businessCard.style.setProperty('--rotation', rotation + 'deg');
+        updateStatus();
+      }
+      previousTime = time;
+      animationFrame = requestAnimationFrame(animate);
+    };
+
+    const stop = () => {
+      activeDirection = 0;
+      previousTime = 0;
+      cancelAnimationFrame(animationFrame);
+    };
+
     businessCardButtons.forEach((button) => {
-      button.addEventListener('click', () => {
-        const side = button.getAttribute('data-card-side');
-        businessCard.setAttribute('data-face', side);
-        businessCardStatus.textContent = side === 'back' ? 'Reverso' : 'Anverso';
+      const start = () => {
+        activeDirection = Number(button.getAttribute('data-card-direction'));
+        if (!activeDirection) return;
+        previousTime = 0;
+        cancelAnimationFrame(animationFrame);
+        animationFrame = requestAnimationFrame(animate);
+      };
+      button.addEventListener('pointerdown', (event) => {
+        event.preventDefault();
+        button.setPointerCapture(event.pointerId);
+        start();
       });
+      button.addEventListener('pointerup', stop);
+      button.addEventListener('pointercancel', stop);
+      button.addEventListener('lostpointercapture', stop);
+      button.addEventListener('keydown', (event) => {
+        if (event.key === ' ' || event.key === 'Enter') {
+          event.preventDefault();
+          start();
+        }
+      });
+      button.addEventListener('keyup', (event) => {
+        if (event.key === ' ' || event.key === 'Enter') stop();
+      });
+    });
+
+    window.addEventListener('blur', stop);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stop();
     });
   }
 </script>

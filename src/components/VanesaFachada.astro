@@ -64,11 +64,11 @@ const after = '/proyectos/vanesa-palenzuela/Fachada%20de%20Belleza%20Terap%C3%A9
     will-change: opacity;
   }
   @media (max-width: 700px) {
-    .facade-change { height: 165svh; }
-    .facade-change__sticky { height: 100svh; }
-    .facade-change__stage { width: min(100%, calc(72svh * 1545 / 983)); }
+    .facade-change { height: auto; }
+    .facade-change__sticky { position: static; height: auto; }
+    .facade-change__stage { width: 100%; }
   }
-  @media (prefers-reduced-motion: reduce) {
+  @media (min-width: 701px) and (prefers-reduced-motion: reduce) {
     .facade-change { height: 120svh; }
   }
 </style>
@@ -76,13 +76,17 @@ const after = '/proyectos/vanesa-palenzuela/Fachada%20de%20Belleza%20Terap%C3%A9
   const facadeBlock = document.querySelector('[data-facade-change]');
   const facadeAfter = facadeBlock?.querySelector('[data-facade-after]');
   if (facadeBlock && facadeAfter) {
+    const compact = matchMedia('(max-width: 700px)');
     let scrollFrame = 0;
     const updateFacade = () => {
       const bounds = facadeBlock.getBoundingClientRect();
       const scrollRange = Math.max(1, facadeBlock.offsetHeight - window.innerHeight);
       const progress = Math.min(1, Math.max(0, -bounds.top / scrollRange));
       const fadeProgress = Math.min(1, Math.max(0, (progress - 0.08) / 0.72));
-      facadeAfter.style.opacity = fadeProgress.toFixed(3);
+      // On mobile, reveal the new facade as the image crosses the viewport.
+      const mobileProgress = (window.innerHeight * 0.72 - bounds.top) / (window.innerHeight * 0.38);
+      const opacity = compact.matches ? Math.min(1, Math.max(0, mobileProgress)) : fadeProgress;
+      facadeAfter.style.opacity = opacity.toFixed(3);
       scrollFrame = 0;
     };
     const requestUpdate = () => {

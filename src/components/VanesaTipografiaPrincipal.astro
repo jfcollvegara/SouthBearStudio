@@ -1,0 +1,81 @@
+---
+const base = '/proyectos/vanesa-palenzuela/';
+const capas = Array.from({ length: 13 }, (_, index) => index + 1);
+---
+<section class="vp-composicion" id="tipografia-principal" aria-label="Composición tipográfica de Vanesa Palenzuela">
+  <figure class="vp-composicion__mesa">
+    {capas.map((numero) => (
+      <img
+        class="vp-composicion__capa"
+        style={`--orden:${numero - 1}`}
+        src={`${base}${numero}.png`}
+        alt=""
+        width="3840"
+        height="2160"
+        loading={numero === 1 ? 'eager' : 'lazy'}
+        decoding="async"
+      />
+    ))}
+    <figcaption class="sr-only">Composición de identidad tipográfica de Vanesa Palenzuela.</figcaption>
+  </figure>
+</section>
+<style>
+  .vp-composicion {
+    width: 100%;
+    margin: 0;
+    background: #F8F3ED;
+    scroll-margin-top: 75px;
+  }
+  .vp-composicion__mesa {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin: 0;
+    overflow: hidden;
+    background: #F8F3ED;
+  }
+  .vp-composicion__capa {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: fill;
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .vp-composicion[data-ready] .vp-composicion__capa { opacity: 0; }
+    .vp-composicion[data-playing] .vp-composicion__capa {
+      animation: vp-capa-fade .65s ease-out calc(var(--orden) * .42s) both;
+    }
+  }
+  @keyframes vp-capa-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+</style>
+<script>
+  const composition = document.getElementById('tipografia-principal');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (composition && !reduceMotion && 'IntersectionObserver' in window) {
+    composition.dataset.ready = '';
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      composition.dataset.playing = '';
+      observer.disconnect();
+    }, { threshold: 0.15 });
+    observer.observe(composition);
+  }
+</script>

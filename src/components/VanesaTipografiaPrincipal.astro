@@ -18,6 +18,24 @@ const capas = Array.from({ length: 13 }, (_, index) => index + 1);
     ))}
     <figcaption class="sr-only">Composición de identidad tipográfica de Vanesa Palenzuela.</figcaption>
   </figure>
+  <div class="vp-composicion__movil">
+    {[
+      ['48 34 1083 162', 'Tipografía principal: Stilson Display Condensed'],
+      ['73 202 322 220', 'Proporciones de la V: 7,5 unidades de ancho y 10 de alto'],
+      ['429 266 322 220', 'Contraste de trazo: 0,16 y 1,32 unidades'],
+      ['784 202 322 220', 'Detalle de la V: serifa fina, unión curva y asta principal']
+    ].map(([encuadre, titulo]) => (
+      <svg viewBox={encuadre} role="img" aria-label={titulo}>
+        {capas.map((numero) => (
+          <image class="vp-composicion__recorte" style={`--orden:${numero - 1}`} href={`${base}${numero}.png`} width="1179" height="663" preserveAspectRatio="none" />
+        ))}
+      </svg>
+    ))}
+    <div class="vp-composicion__descripcion">
+      <p>Stilson Display Condensed constituye el eje principal de la identidad visual de Vanesa Palenzuela. Sus proporciones estilizadas, el marcado contraste entre trazos finos y gruesos y la delicadeza de sus serifas aportan al logotipo elegancia, personalidad y un sofisticado carácter editorial.</p>
+      <p>Su combinación con Cinea Sans genera un equilibrio entre distinción y modernidad. Las formas limpias y geométricas de la tipografía secundaria complementan la expresividad de Stilson Display Condensed, construyendo un sistema visual coherente, versátil y refinado, en el que ambas tipografías conviven sin competir por el protagonismo.</p>
+    </div>
+  </div>
 </section>
 <style>
   .vp-composicion {
@@ -44,9 +62,28 @@ const capas = Array.from({ length: 13 }, (_, index) => index + 1);
     object-fit: fill;
     opacity: 1;
   }
+  .vp-composicion__movil { display: none; }
+  @media (max-width: 700px) {
+    .vp-composicion__mesa { display: none; }
+    .vp-composicion__movil {
+      display: grid;
+      gap: 20px;
+      padding: 32px 20px 36px;
+      max-width: 540px;
+      margin-inline: auto;
+    }
+    .vp-composicion__movil svg { display: block; width: 100%; height: auto; overflow: hidden; }
+    .vp-composicion__descripcion {
+      color: #695638;
+      font-size: 16px;
+      line-height: 1.55;
+    }
+    .vp-composicion__descripcion p { margin: 0; }
+    .vp-composicion__descripcion p + p { margin-top: 1em; }
+  }
   @media (prefers-reduced-motion: no-preference) {
-    .vp-composicion[data-ready] .vp-composicion__capa { opacity: 0; }
-    .vp-composicion[data-playing] .vp-composicion__capa {
+    .vp-composicion[data-ready] :is(.vp-composicion__capa, .vp-composicion__recorte) { opacity: 0; }
+    .vp-composicion[data-playing] :is(.vp-composicion__capa, .vp-composicion__recorte) {
       animation: vp-capa-fade .65s ease-out calc(var(--orden) * .42s) both;
     }
   }
@@ -75,7 +112,7 @@ const capas = Array.from({ length: 13 }, (_, index) => index + 1);
       if (!entry.isIntersecting) return;
       composition.dataset.playing = '';
       observer.disconnect();
-    }, { threshold: 0.15 });
+    }, { threshold: 0.05 });
     observer.observe(composition);
   }
 </script>

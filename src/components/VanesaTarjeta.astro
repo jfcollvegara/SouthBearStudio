@@ -5,7 +5,9 @@ const back = '/proyectos/vanesa-palenzuela/Tarjeta%20Visita%20Reverso%20Portfoli
 <section class="business-card" aria-labelledby="business-card-title">
   <div class="business-card__inner">
     <h2 id="business-card-title">Tarjeta de visita</h2>
-    <div class="business-card__scene">
+    <div class="business-card__stage">
+      <div class="business-card__shadow" aria-hidden="true"></div>
+      <div class="business-card__scene">
       <div class="business-card__model" id="business-card-face" data-business-card style="--rotation: 0deg">
         <div class="business-card__face business-card__face--front">
           <img src={front} alt="Anverso de la tarjeta de visita de Vanesa Palenzuela" width="2000" height="1320" loading="lazy" decoding="async" />
@@ -13,6 +15,7 @@ const back = '/proyectos/vanesa-palenzuela/Tarjeta%20Visita%20Reverso%20Portfoli
         <div class="business-card__face business-card__face--back">
           <img src={back} alt="Reverso de la tarjeta de visita de Vanesa Palenzuela, con código QR y datos de contacto" width="2000" height="1320" loading="lazy" decoding="async" />
         </div>
+      </div>
       </div>
     </div>
     <div class="business-card__controls" role="group" aria-label="Mantén pulsada una flecha para girar la tarjeta">
@@ -43,28 +46,32 @@ const back = '/proyectos/vanesa-palenzuela/Tarjeta%20Visita%20Reverso%20Portfoli
     letter-spacing: .24em;
     text-transform: uppercase;
   }
-  .business-card__scene {
+  .business-card__stage {
     position: relative;
-    z-index: 0;
     width: min(100%, 850px);
     margin-inline: auto;
-    perspective: 1600px;
-    perspective-origin: 50% 45%;
-    transform-style: preserve-3d;
   }
-  .business-card__scene::before {
-    content: "";
+  .business-card__shadow {
     position: absolute;
     z-index: 0;
-    left: 10%;
-    right: 10%;
+    left: 12%;
+    right: 12%;
     bottom: -4%;
-    height: 8%;
+    height: 9%;
     border-radius: 50%;
-    background: rgb(48 35 17 / .3);
-    filter: blur(18px);
-    transform: translateZ(-32px);
+    background: rgb(48 35 17 / .34);
+    filter: blur(20px);
+    opacity: var(--shadow-opacity, .3);
+    transform: translateY(20%) scaleX(var(--shadow-scale, 1));
+    transform-origin: center;
     pointer-events: none;
+  }
+  .business-card__scene {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    perspective: 1600px;
+    perspective-origin: 50% 45%;
   }
   .business-card__model {
     position: relative;
@@ -164,7 +171,7 @@ const back = '/proyectos/vanesa-palenzuela/Tarjeta%20Visita%20Reverso%20Portfoli
   }
   @media (max-width: 600px) {
     .business-card { padding-inline: 20px; }
-    .business-card__scene::before { filter: blur(12px); }
+    .business-card__shadow { filter: blur(14px); }
     .business-card__arrow { width: 42px; height: 42px; font-size: 26px; }
   }
 </style>
@@ -179,10 +186,16 @@ const back = '/proyectos/vanesa-palenzuela/Tarjeta%20Visita%20Reverso%20Portfoli
     let animationFrame = 0;
     let previousTime = 0;
     const degreesPerSecond = 135;
+    const businessCardShadow = document.querySelector('.business-card__shadow');
 
     const updateStatus = () => {
       const normalized = ((rotation % 360) + 360) % 360;
       businessCardStatus.textContent = normalized > 90 && normalized < 270 ? 'Reverso' : 'Anverso';
+      if (businessCardShadow) {
+        const width = Math.max(.22, Math.abs(Math.cos(rotation * Math.PI / 180)));
+        businessCardShadow.style.setProperty('--shadow-scale', width.toFixed(3));
+        businessCardShadow.style.setProperty('--shadow-opacity', (.12 + width * .18).toFixed(3));
+      }
     };
 
     const animate = (time) => {

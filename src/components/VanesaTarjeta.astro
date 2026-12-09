@@ -1,0 +1,168 @@
+---
+const front = '/proyectos/vanesa-palenzuela/Tarjeta%20Visita%20Anverso%20Portfolio.jpg';
+const back = '/proyectos/vanesa-palenzuela/Tarjeta%20Visita%20Reverso%20Portfolio.jpg';
+---
+<section class="business-card" aria-labelledby="business-card-title">
+  <div class="business-card__inner">
+    <h2 id="business-card-title">Tarjeta de visita</h2>
+    <div class="business-card__scene">
+      <div class="business-card__model" data-business-card data-face="front">
+        <div class="business-card__face business-card__face--front">
+          <img src={front} alt="Anverso de la tarjeta de visita de Vanesa Palenzuela" width="2000" height="1320" loading="lazy" decoding="async" />
+        </div>
+        <div class="business-card__face business-card__face--back">
+          <img src={back} alt="Reverso de la tarjeta de visita de Vanesa Palenzuela, con código QR y datos de contacto" width="2000" height="1320" loading="lazy" decoding="async" />
+        </div>
+      </div>
+    </div>
+    <div class="business-card__controls" role="group" aria-label="Girar la tarjeta">
+      <button class="business-card__arrow" type="button" data-card-side="front" aria-label="Girar hacia el anverso" aria-controls="business-card-face">←</button>
+      <span class="business-card__status" aria-live="polite">Anverso</span>
+      <button class="business-card__arrow" type="button" data-card-side="back" aria-label="Girar hacia el reverso" aria-controls="business-card-face">→</button>
+    </div>
+  </div>
+</section>
+<style>
+  .business-card {
+    --paper: #f8f3ed;
+    --gold: #b39053;
+    position: relative;
+    overflow: hidden;
+    padding: clamp(72px, 9vw, 148px) 24px clamp(86px, 10vw, 160px);
+    background: var(--paper);
+    color: #80643b;
+  }
+  .business-card__inner {
+    width: min(100%, 1120px);
+    margin-inline: auto;
+  }
+  .business-card h2 {
+    margin: 0 0 clamp(30px, 4vw, 52px);
+    text-align: center;
+    font: 500 clamp(11px, .9vw, 14px)/1.2 'Space Grotesk Variable', Arial, sans-serif;
+    letter-spacing: .24em;
+    text-transform: uppercase;
+  }
+  .business-card__scene {
+    width: min(100%, 850px);
+    margin-inline: auto;
+    perspective: 1600px;
+    perspective-origin: 50% 45%;
+  }
+  .business-card__model {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 2000 / 1320;
+    transform-style: preserve-3d;
+    transform: rotateY(0deg) rotateX(2deg);
+    transition: transform 1.05s cubic-bezier(.2,.72,.24,1);
+    filter: drop-shadow(0 28px 25px rgb(52 37 15 / .24));
+  }
+  .business-card__model[data-face="back"] {
+    transform: rotateY(180deg) rotateX(2deg);
+  }
+  .business-card__model::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 3px;
+    background:
+      linear-gradient(90deg, #e8dfd0, #fffdf8 18%, #d7c9ae 54%, #f6f0e5);
+    box-shadow: 0 1px 0 #fffaf1 inset, 0 -1px 0 rgb(85 64 35 / .16) inset;
+    transform: translateZ(0);
+  }
+  .business-card__face {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: 3px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background: var(--paper);
+    transform: translateZ(3px);
+  }
+  .business-card__face--back {
+    transform: rotateY(180deg) translateZ(3px);
+  }
+  .business-card__face img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+  }
+  .business-card__face::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border: 1px solid rgb(255 255 255 / .22);
+    background:
+      repeating-linear-gradient(0deg, rgb(65 48 22 / .025) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(90deg, rgb(255 255 255 / .035) 0 1px, transparent 1px 4px),
+      linear-gradient(130deg, rgb(255 255 255 / .08), transparent 34%, rgb(45 32 12 / .035));
+    mix-blend-mode: soft-light;
+    opacity: .8;
+  }
+  .business-card__controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(20px, 3vw, 38px);
+    margin-top: clamp(28px, 4vw, 42px);
+    color: #8d7043;
+  }
+  .business-card__arrow {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    padding: 0 0 4px;
+    border: 1px solid rgb(141 112 67 / .5);
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    font: 300 30px/1 'Space Grotesk Variable', Arial, sans-serif;
+    cursor: pointer;
+    transition: color .2s ease, background .2s ease, border-color .2s ease, transform .2s ease;
+  }
+  .business-card__arrow:hover {
+    transform: translateY(-2px);
+    border-color: var(--gold);
+    background: var(--gold);
+    color: #fffaf2;
+  }
+  .business-card__arrow:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+  .business-card__status {
+    min-width: 76px;
+    text-align: center;
+    font: 500 11px/1.2 'Space Grotesk Variable', Arial, sans-serif;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+  }
+  @media (max-width: 600px) {
+    .business-card { padding-inline: 20px; }
+    .business-card__model { filter: drop-shadow(0 16px 16px rgb(52 37 15 / .2)); }
+    .business-card__arrow { width: 42px; height: 42px; font-size: 26px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .business-card__model, .business-card__arrow { transition-duration: .01ms; }
+  }
+</style>
+<script>
+  const businessCard = document.querySelector('[data-business-card]');
+  const businessCardStatus = document.querySelector('.business-card__status');
+  const businessCardButtons = document.querySelectorAll('[data-card-side]');
+  if (businessCard && businessCardStatus) {
+    businessCardButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const side = button.getAttribute('data-card-side');
+        businessCard.setAttribute('data-face', side);
+        businessCardStatus.textContent = side === 'back' ? 'Reverso' : 'Anverso';
+      });
+    });
+  }
+</script>

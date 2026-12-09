@@ -2,6 +2,7 @@
 import { existsSync } from 'node:fs';
 import VanesaConstruccion from '../../components/VanesaConstruccion.astro';
 import VanesaCinea from '../../components/VanesaCinea.astro';
+import VanesaTarjeta from '../../components/VanesaTarjeta.astro';
 import VanesaTipografiaPrincipal from '../../components/VanesaTipografiaPrincipal.astro';
 import VanesaPaleta from '../../components/VanesaPaleta.astro';
 import VanesaComparativa from '../../components/VanesaComparativa.astro';
@@ -72,7 +73,7 @@ const nordaPosts = project.slug === 'norda'
         {project.conceptual && <span class="sb-case__note">Proyecto conceptual · SouthBear Studio</span>}
       </div>
     </section>
-    {project.slug === 'vanesa-palenzuela' && <><VanesaComparativa /><VanesaConstruccion /><VanesaPaleta /><VanesaTipografiaPrincipal /><VanesaCinea /></>}
+    {project.slug === 'vanesa-palenzuela' && <><VanesaComparativa /><VanesaConstruccion /><VanesaPaleta /><VanesaTipografiaPrincipal /><VanesaCinea /><VanesaTarjeta /></>}
     {project.paletteImage && (
       <figure class="sb-case__palette">
         <img src={project.paletteImage} alt={project.paletteAlt||'Paleta cromática de '+project.title} width="2048" height="1152" loading="lazy" decoding="async" />

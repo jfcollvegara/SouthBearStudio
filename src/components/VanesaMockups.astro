@@ -110,6 +110,10 @@ const images = Array.from({ length: 8 }, (_, index) => {
       rail.scrollBy({ left, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     };
     rail.dataset.ready = '';
+    const initialSlide = slides[2];
+    const initialBounds = initialSlide.getBoundingClientRect();
+    const railBounds = rail.getBoundingClientRect();
+    rail.scrollLeft += initialBounds.left + initialBounds.width / 2 - railBounds.left - railBounds.width / 2;
     update();
     rail.addEventListener('scroll', () => {
       if (!frame) frame = requestAnimationFrame(update);

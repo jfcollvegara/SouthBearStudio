@@ -9,8 +9,8 @@ const after = '/proyectos/vanesa-palenzuela/Fachada%20de%20Belleza%20Terap%C3%A9
         class="facade-change__image facade-change__image--before"
         src={before}
         alt="Fachada original del centro Ponte a Punto"
-        width="1600"
-        height="1024"
+        width="1545"
+        height="983"
         loading="lazy"
         decoding="async"
       />
@@ -45,15 +45,14 @@ const after = '/proyectos/vanesa-palenzuela/Fachada%20de%20Belleza%20Terap%C3%A9
   }
   .facade-change__stage {
     position: relative;
-    width: 100%;
-    max-height: 84svh;
+    width: min(100%, calc(84svh * 1545 / 983));
+    aspect-ratio: 1545 / 983;
   }
   .facade-change__image {
     display: block;
     width: 100%;
-    max-height: 84svh;
-    height: auto;
-    object-fit: contain;
+    height: 100%;
+    object-fit: fill;
   }
   .facade-change__image--after {
     position: absolute;
@@ -61,13 +60,13 @@ const after = '/proyectos/vanesa-palenzuela/Fachada%20de%20Belleza%20Terap%C3%A9
     width: 100%;
     height: 100%;
     opacity: 0;
-    object-fit: contain;
+    object-fit: fill;
     will-change: opacity;
   }
   @media (max-width: 700px) {
     .facade-change { height: 165svh; }
     .facade-change__sticky { height: 100svh; }
-    .facade-change__stage, .facade-change__image { max-height: 72svh; }
+    .facade-change__stage { width: min(100%, calc(72svh * 1545 / 983)); }
   }
   @media (prefers-reduced-motion: reduce) {
     .facade-change { height: 120svh; }

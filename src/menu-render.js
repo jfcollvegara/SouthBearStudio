@@ -1,6 +1,7 @@
 import {getTheme} from './menu-themes.js';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'});
+const wholeEuros=new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR',minimumFractionDigits:0,maximumFractionDigits:0});
 export function renderMenu(m,animate=true){
   const vp=m.theme==='vanesa';
   const heading=s=>vp&&s===s.toUpperCase()?s.charAt(0)+s.slice(1).toLocaleLowerCase('es'):s;
@@ -41,7 +42,7 @@ export function renderMenu(m,animate=true){
   </style></head><body${vp&&animate&&m.logo?' class="welcome"':''}>
   <header>${m.logo?`<div class="brand${original?' original':''}"><img alt="Logo de ${title}" src="${esc(m.logo)}"></div>`:''}<small>La carta</small><h1>${title}</h1><p>${esc(m.intro)}</p></header>
   <nav aria-label="Categorías">${sections.map((c,i)=>`<a href="#c${i}">${esc(c.name)}</a>`).join('')}<a href="#contacto">Contacto</a></nav>
-  <main>${sections.map((c,i)=>`<section id="c${i}"><h2>${esc(heading(c.name))}</h2>${c.items.map(p=>`<article><strong>${esc(p.name)}</strong><b>${p.askPrice?'Consultar':p.cents==null?'—':money.format(p.cents/100)}</b>${p.detail?'<p>'+esc(p.detail)+'</p>':''}</article>`).join('')}</section>`).join('')||'<section>Añade productos para verlos aquí.</section>'}</main>
+  <main>${sections.map((c,i)=>`<section id="c${i}"><h2>${esc(heading(c.name))}</h2>${c.items.map(p=>`<article><strong>${esc(p.name)}</strong><b>${p.askPrice?'Consultar':p.cents==null?'—':(vp&&p.cents%100===0?wholeEuros:money).format(p.cents/100)}</b>${p.detail?'<p>'+esc(p.detail)+'</p>':''}</article>`).join('')}</section>`).join('')||'<section>Añade productos para verlos aquí.</section>'}</main>
   <footer id="contacto"><small>Contacto</small><p>${esc(m.address)}</p>
   ${m.phone?`<a href="tel:${m.phone.replace(/[^+0-9]/g,'')}">${esc(m.phone)}</a>`:''}
   ${m.email?`<a href="mailto:${esc(encodeURIComponent(m.email).replace('%40','@'))}">${esc(m.email)}</a>`:''}

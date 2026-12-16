@@ -31,7 +31,7 @@ export function normalize(data){
   if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))throw Error('Revisa el correo.');
   if(data.live===true&&!categories.some(c=>c.items.length))throw Error('Añade algún producto antes de publicar.');
   const theme=data.theme??'olivo';
-  if(getTheme(theme).id!==theme)throw Error('Diseño desconocido.');
+  if(getTheme(theme).id!==theme||(theme==='vanesa'&&data.slug!=='vanesa-palenzuela'))throw Error('Diseño desconocido.');
   const logo=data.logo??'';
   if(typeof logo!=='string'||logo.length>300000 ||
     (logo && !/^data:image\/(?:webp;base64,UklGR[a-zA-Z0-9+/]{6}XRUJQ|png;base64,iVBORw0KGgo)[a-zA-Z0-9+/]+=*$/.test(logo)))

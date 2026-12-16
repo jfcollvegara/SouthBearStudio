@@ -1,3 +1,4 @@
+import {vanesaTheme} from './vanesa-menu.js';
 // Stable identifiers are saved with each menu. Only the chosen CSS ships to guests.
 export const themes=[
   ['olivo','Olivo','faf8f1 203e34 163b31 fffaf0 805624',`
@@ -118,4 +119,5 @@ export const themes=[
     b{font:700 17px monospace}`]
 ].map(([id,name,palette,css])=>({id,name,colors:palette.split(' ').map(hex=>'#'+hex),css}));
 
-export const getTheme=id=>themes.find(t=>t.id===id)||themes[0];
+export const themesFor=slug=>slug==='vanesa-palenzuela'?[vanesaTheme,...themes]:themes;
+export const getTheme=id=>id===vanesaTheme.id?vanesaTheme:themes.find(t=>t.id===id)||themes[0];

@@ -1,11 +1,11 @@
-import {themes,getTheme} from '../menu-themes.js';
+import {themesFor,getTheme} from '../menu-themes.js';
 import QRCode from 'qrcode';
 import {renderMenu} from '../menu-render.js';
 
 const root=document.querySelector('#menu-root');
 const status=document.querySelector('#menu-status');
 const base='https://southbearstudio.com/';
-let menu,dirty=false,busy=false,timer;
+let themes=themesFor(),menu,dirty=false,busy=false,timer;
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 function notice(msg,error=false){
   clearTimeout(timer);
@@ -66,13 +66,13 @@ function category(c,i){
     ${button('add','+ Producto')}</section>`;
 }
 function preview(){
-  root.querySelector('#preview iframe').srcdoc=renderMenu(menu);
+  root.querySelector('#preview iframe').srcdoc=renderMenu(menu,false);
   root.querySelector('#dirty').textContent=dirty?'Cambios sin guardar':menu.live?'Publicada':'Borrador';
 }
 function stylePanel(){
   return `<section class="appearance" id="appearance">
     <h2>Diseño de la carta</h2>
-    <div class="row spread"><strong id="theme-name"></strong>${button('gallery','Ver los 20 diseños','primary')}</div>
+    <div class="row spread"><strong id="theme-name"></strong>${button('gallery','Ver los '+themes.length+' diseños','primary')}</div>
     <div class="row">${button('prev','← Anterior')}${button('next','Siguiente →')}<a href="#preview">Ver carta ↓</a></div>
     <h2>Logo del establecimiento</h2>
     <div id="brand-box"></div>
@@ -88,6 +88,8 @@ function refreshStyle(){
   const theme=getTheme(menu.theme);
   root.querySelector('#preview-name').textContent=theme.name;
   root.querySelector('#theme-name').textContent=String(themes.indexOf(theme)+1).padStart(2,'0')+' / '+theme.name;
+  root.querySelector('#brand-bg').closest('.row').hidden=theme.id==='vanesa';
+  root.querySelector('#brand-bg').closest('.row').style.display=theme.id==='vanesa'?'none':'';
   root.querySelector('#brand-bg').value=menu.logoBg||'none';
   root.querySelector('#brand-box').innerHTML=menu.logo?
     `<div class="row spread"><img alt="Logo actual" class="${menu.logoBg||'none'}" src="${esc(menu.logo)}">${button('remove-logo','Quitar logo','danger')}</div>`:'';
@@ -97,7 +99,7 @@ function gallery(){
   const sample={name:'Casa Mar',intro:'Cocina de temporada',phone:'',email:'',address:'',hours:'',
     categories:[{name:'Entrantes',items:[{name:'Burrata',detail:'Tomate asado, albahaca y piñones',cents:1250},{name:'Croquetas',detail:'Jamón ibérico · 6 unidades',cents:950}]},{name:'Postres',items:[{name:'Tarta de queso',detail:'',cents:600}]}]};
   modal.querySelector('.options').innerHTML=themes.map((t,i)=>`<button type="button" class="design" data-action="choose" data-theme="${t.id}" aria-pressed="${getTheme(menu.theme)===t}">
-    <span class="sample" inert><iframe sandbox tabindex="-1" aria-hidden="true" title="Ejemplo de ${t.name}" srcdoc="${esc(renderMenu({...sample,theme:t.id}))}"></iframe></span>
+    <span class="sample" inert><iframe sandbox tabindex="-1" aria-hidden="true" title="Ejemplo de ${t.name}" srcdoc="${esc(renderMenu(t.id==='vanesa'?menu.theme==='vanesa'?menu:{...menu,theme:t.id}:{...sample,theme:t.id},false))}"></iframe></span>
     <span>${String(i+1).padStart(2,'0')} · ${t.name}</span></button>`).join('');
   modal.onclose=()=>modal.querySelector('.options').replaceChildren();
   modal.showModal();
@@ -135,6 +137,7 @@ root.addEventListener('change',e=>{
   }
 });
 function edit(){
+  themes=themesFor(menu.slug);
   const url=base+menu.slug;
   root.innerHTML=`<div class="row spread">${button('back','← Mis cartas')}<a href="#preview">Vista previa ↓</a></div>
     <h1>${esc(menu.name)}</h1>

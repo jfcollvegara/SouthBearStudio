@@ -9,15 +9,16 @@ export const vanesaTheme={
   header{padding:var(--top) 0 0}
   header small{display:none}
   header h1{font:300 36px/1.2 "Cinea Sans",sans-serif}
-  header .brand+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+  header .brand~h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
   header .brand{margin:0 auto 28px;padding:0;border-radius:0;background:none;display:grid;place-items:center;mix-blend-mode:darken}
   header .brand img{max-width:min(65vw,330px);max-height:142px}
   /* The uploaded horizontal lockup has wide empty margins embedded in the file. */
-  .brand.original{width:min(70vw,364px);aspect-ratio:3.85;overflow:hidden}
-  .brand.original img{grid-area:1/1;width:147%;max-width:none;max-height:none;filter:brightness(1.035)}
+  .brand.original{width:min(70vw,364px);aspect-ratio:2.85;overflow:hidden}
+  .brand.original img{grid-area:1/1;width:147%;max-width:none;max-height:none;transform:translateY(-5%);filter:brightness(1.035)}
   .brand.original{grid-template-columns:100%;grid-template-rows:100%}
   header p{font-size:clamp(16px,1.6vw,20px);line-height:1.55;font-weight:300;letter-spacing:.015em;text-wrap:balance;width:82%;max-width:36ch;margin:0 auto 34px}
-  nav{margin:auto;width:min(90%,1080px);padding:0 6px;gap:0;align-items:center;border-block:1px solid var(--sand);scrollbar-width:thin;scrollbar-color:var(--sand) transparent;z-index:3;top:var(--edge);box-shadow:0 -1px var(--paper)}
+  nav{margin:auto;width:min(90%,1080px);padding:0 6px;gap:0;align-items:center;border-block:1px solid var(--sand);scrollbar-width:none;scrollbar-color:var(--sand) transparent;z-index:3;top:var(--edge);box-shadow:0 -1px var(--paper)}
+  nav::-webkit-scrollbar{display:none}
   nav a{position:relative;display:flex;align-items:center;justify-content:center;flex:1 0 auto;padding:18px 17px;border:none;border-radius:0;font:500 11px/1.4 "Cinea Sans",sans-serif;text-transform:uppercase;letter-spacing:.115em;color:#6b5b40}
   nav a+a:before{content:"";position:absolute;left:0;width:3px;height:3px;background:var(--gold);transform:rotate(45deg)}
   nav a:hover,nav a:focus-visible,nav a:focus{color:#514735;background:var(--line)}

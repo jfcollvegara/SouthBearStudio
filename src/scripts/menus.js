@@ -59,7 +59,8 @@ function category(c,i){
     ${button('up','↑ Subir')}${button('down','↓ Bajar')}${button('drop','Quitar categoría','danger')}</div>
     ${c.items.map((p,j)=>`<article data-item="${j}"><div class="row">
       ${field('name','Producto',p.name,140,true)}
-      <label class="price">Precio (€)<input data-key="cents" inputmode="decimal" required pattern="[0-9]{1,6}([.,][0-9]{1,2})?" title="Ejemplo 12,50" value="${p.cents==null?'':(p.cents/100).toFixed(2).replace('.',',')}"></label></div>
+      <label class="price">Precio (€)<input data-key="cents" inputmode="decimal" ${p.askPrice?'disabled':'required'} pattern="[0-9]{1,6}([.,][0-9]{1,2})?" title="Ejemplo 12,50" value="${p.cents==null?'':(p.cents/100).toFixed(2).replace('.',',')}"></label>
+      <label class="ask-price"><input type="checkbox" data-key="askPrice" ${p.askPrice?'checked':''}> Consultar</label></div>
       ${field('detail','Descripción',p.detail,500,false,true)}
       <div class="row">${button('up','↑ Subir')}${button('down','↓ Bajar')}${button('drop','Quitar producto','danger')}</div></article>`).join('')}
     ${button('add','+ Producto')}</section>`;
@@ -172,7 +173,13 @@ root.addEventListener('input',e=>{
   if(!key)return;
   const {obj}=locate(e.target);
   const v=e.target.value;
-  obj[key]=key==='cents'?(e.target.validity.valid?Math.round(Number(v.replace(',','.'))*100):null):v;
+  if(key==='askPrice'){
+    obj.askPrice=e.target.checked;
+    const price=e.target.closest('article').querySelector('[data-key="cents"]');
+    price.disabled=obj.askPrice;
+    price.required=!obj.askPrice;
+    if(!obj.askPrice)price.focus();
+  }else obj[key]=key==='cents'?(e.target.validity.valid?Math.round(Number(v.replace(',','.'))*100):null):v;
   dirty=true;
   preview();
 });

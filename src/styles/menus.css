@@ -49,3 +49,7 @@
 #menus #preview iframe{height:clamp(360px,55vh,680px)}
 #menus .sample iframe{display:block}
 #menus #preview:has(details[open]){position:static}
+
+#menus label.ask-price{display:flex;align-items:center;gap:8px;cursor:pointer;flex:0 0 auto;min-height:44px}
+#menus .ask-price input{width:19px;height:19px;padding:0;accent-color:#ddff9a;cursor:pointer}
+#menus .price input:disabled{opacity:.42}

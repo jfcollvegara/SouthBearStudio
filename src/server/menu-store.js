@@ -21,6 +21,7 @@ export function normalize(data){
   const categories=list(data.categories,100).map(c=>({
     name:field(c.name,90,true),
     items:list(c.items,300).map(p=>{
+      if(p.askPrice===true)return {name:field(p.name,140,true),detail:field(p.detail,500),askPrice:true,cents:null};
       if(!Number.isSafeInteger(p.cents)||p.cents<0||p.cents>99999999)throw Error('Precio incorrecto.');
       return {name:field(p.name,140,true),detail:field(p.detail,500),cents:p.cents};
     })

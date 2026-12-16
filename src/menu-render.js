@@ -37,7 +37,7 @@ export function renderMenu(m){
   </style></head><body>
   <header>${m.logo?`<div class="brand"><img alt="Logo de ${title}" src="${esc(m.logo)}"></div>`:''}<small>La carta</small><h1>${title}</h1><p>${esc(m.intro)}</p></header>
   <nav aria-label="Categorías">${sections.map((c,i)=>`<a href="#c${i}">${esc(c.name)}</a>`).join('')}<a href="#contacto">Contacto</a></nav>
-  <main>${sections.map((c,i)=>`<section id="c${i}"><h2>${esc(c.name)}</h2>${c.items.map(p=>`<article><strong>${esc(p.name)}</strong><b>${money.format(p.cents/100)}</b>${p.detail?'<p>'+esc(p.detail)+'</p>':''}</article>`).join('')}</section>`).join('')||'<section>Añade productos para verlos aquí.</section>'}</main>
+  <main>${sections.map((c,i)=>`<section id="c${i}"><h2>${esc(c.name)}</h2>${c.items.map(p=>`<article><strong>${esc(p.name)}</strong><b>${p.askPrice?'Consultar':p.cents==null?'—':money.format(p.cents/100)}</b>${p.detail?'<p>'+esc(p.detail)+'</p>':''}</article>`).join('')}</section>`).join('')||'<section>Añade productos para verlos aquí.</section>'}</main>
   <footer id="contacto"><small>Contacto</small><p>${esc(m.address)}</p>
   ${m.phone?`<a href="tel:${m.phone.replace(/[^+0-9]/g,'')}">${esc(m.phone)}</a>`:''}
   ${m.email?`<a href="mailto:${esc(encodeURIComponent(m.email).replace('%40','@'))}">${esc(m.email)}</a>`:''}

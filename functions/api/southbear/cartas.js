@@ -19,7 +19,7 @@ export async function onRequest({request,env}){
     }
     if(!['POST','PUT'].includes(request.method))return fail('Método no permitido.',405);
     const raw=await request.text();
-    if(raw.length>400000)return fail('Carta demasiado grande.',413);
+    if(raw.length>700000)return fail('Carta demasiado grande.',413);
     let data,menu;
     try{
       data=JSON.parse(raw);

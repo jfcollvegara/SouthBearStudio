@@ -9,7 +9,7 @@ export async function onRequest({request,env,next,params}){
     const row=await env.SOUTHBEAR_DB.prepare('SELECT content,live FROM digital_menus WHERE slug=?').bind(slug).first();
     if(!row)return next();
     const headers={'Cache-Control':'no-store','Content-Type':'text/html; charset=utf-8',
-      'Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'",
+      'Content-Security-Policy':"default-src 'none'; img-src data:; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'",
       'X-Content-Type-Options':'nosniff'};
     if(!row.live)return new Response('Carta no disponible.',{status:404,headers});
     return new Response(request.method==='HEAD'?null:renderMenu(JSON.parse(row.content)),{headers});

@@ -1,6 +1,10 @@
+import {getTheme} from './menu-themes.js';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'});
 export function renderMenu(m){
+  const theme=getTheme(m.theme);
+  const [paper,ink,cover,onCover,accent]=theme.colors;
+  const logoBg=m.logoBg==='dark'?'#191919':m.logoBg==='white'?'#fff':'transparent';
   const sections=m.categories.filter(c=>c.items.length);
   const title=esc(m.name||'Nombre del establecimiento');
   return `<!doctype html><html lang="es"><head><meta charset="utf-8">
@@ -20,8 +24,18 @@ export function renderMenu(m){
   article p{margin:5px 0 0;color:#56665d;font-size:15px;grid-column:1/-1}
   b{font-variant-numeric:tabular-nums;white-space:nowrap;color:#805624}
   footer a{display:block;padding:7px}footer p{margin:14px auto}
+  :root{--accent:${accent}}
+  body,nav{background:${paper};color:${ink}}header,footer{background:${cover};color:${onCover}}
+  small,article p{color:inherit}article p{opacity:.83}b{color:var(--accent)}
+  nav a,nav,article{border-color:color-mix(in srgb,currentColor 22%,transparent)}
+  nav a:hover,nav a:focus{background:${ink};color:${paper}}
+  main{counter-reset:group}section{counter-increment:group;counter-reset:dish}
+  article{counter-increment:dish;grid-template-columns:minmax(0,1fr) auto}
+  .brand{display:block;width:fit-content;max-width:100%;margin:0 auto 22px;background:${logoBg};border-radius:14px;padding:${logoBg==='transparent'?'0':'12px'}}
+  .brand img{display:block;max-width:min(54vw,240px);max-height:130px;width:auto;height:auto;object-fit:contain}
+  ${theme.css}
   </style></head><body>
-  <header><small>La carta</small><h1>${title}</h1><p>${esc(m.intro)}</p></header>
+  <header>${m.logo?`<div class="brand"><img alt="Logo de ${title}" src="${esc(m.logo)}"></div>`:''}<small>La carta</small><h1>${title}</h1><p>${esc(m.intro)}</p></header>
   <nav aria-label="Categorías">${sections.map((c,i)=>`<a href="#c${i}">${esc(c.name)}</a>`).join('')}<a href="#contacto">Contacto</a></nav>
   <main>${sections.map((c,i)=>`<section id="c${i}"><h2>${esc(c.name)}</h2>${c.items.map(p=>`<article><strong>${esc(p.name)}</strong><b>${money.format(p.cents/100)}</b>${p.detail?'<p>'+esc(p.detail)+'</p>':''}</article>`).join('')}</section>`).join('')||'<section>Añade productos para verlos aquí.</section>'}</main>
   <footer id="contacto"><small>Contacto</small><p>${esc(m.address)}</p>

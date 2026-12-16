@@ -1,3 +1,4 @@
+import {getTheme} from '../menu-themes.js';
 export function validSlug(s){
   return typeof s==='string' && s.length<=64 && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s)
     && !'api acceso admin en servicios proyectos contacto blog cdn-cgi carta cartas formulario formularios'.split(' ').includes(s);
@@ -28,5 +29,13 @@ export function normalize(data){
   if(phone&&!/^\+?[\d ().-]+$/.test(phone))throw Error('Revisa el teléfono.');
   if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))throw Error('Revisa el correo.');
   if(data.live===true&&!categories.some(c=>c.items.length))throw Error('Añade algún producto antes de publicar.');
-  return {name:field(data.name,110,true),intro:field(data.intro,300),categories,phone,email,address:field(data.address,240),hours:field(data.hours,300)};
+  const theme=data.theme??'olivo';
+  if(getTheme(theme).id!==theme)throw Error('Diseño desconocido.');
+  const logo=data.logo??'';
+  if(typeof logo!=='string'||logo.length>300000 ||
+    (logo && !/^data:image\/(?:webp;base64,UklGR[a-zA-Z0-9+/]{6}XRUJQ|png;base64,iVBORw0KGgo)[a-zA-Z0-9+/]+=*$/.test(logo)))
+    throw Error('Logo no válido. Prueba con otra imagen.');
+  const logoBg=data.logoBg??'none';
+  if(!['none','white','dark'].includes(logoBg))throw Error('Fondo no válido.');
+  return {theme,logo,logoBg,name:field(data.name,110,true),intro:field(data.intro,300),categories,phone,email,address:field(data.address,240),hours:field(data.hours,300)};
 }

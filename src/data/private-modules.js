@@ -6,6 +6,7 @@ export const privateNavigation = [
   ]},
   {label:'GESTIÓN DEL ESTUDIO',items:[
     {slug:'clientes',title:'Clientes',icon:'users'},
+    {slug:'cartas',title:'Cartas digitales',icon:'book-open'},
     {slug:'formularios',title:'Formularios',icon:'file-text'},
     {slug:'briefings',title:'Briefings',icon:'folder'},
     {slug:'correos-promociones',title:'Correos promociones',icon:'file-text'},

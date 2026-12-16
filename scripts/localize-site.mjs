@@ -362,3 +362,8 @@ for (const entry of await readdir(dist,{withFileTypes:true})) {
   await writeFile(location,xml.replace('</urlset>',extraUrls+'</urlset>'));
 }
 console.log('[SouthBear] Spanish default + '+enCount+' English pages generated.');
+
+// Reserve all first-level static routes, including localized pages.
+await writeFile(path.join(dist,'menu-reserved.json'),JSON.stringify(
+  (await readdir(dist)).map(name=>name.replace(/\.html$/,'')).filter(name=>/^[a-z0-9-]+$/.test(name))
+));

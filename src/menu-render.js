@@ -1,0 +1,31 @@
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'});
+export function renderMenu(m){
+  const sections=m.categories.filter(c=>c.items.length);
+  const title=esc(m.name||'Nombre del establecimiento');
+  return `<!doctype html><html lang="es"><head><meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${title} · Carta</title>
+  <style>
+  *{box-sizing:border-box}body{margin:0;color:#203e34;background:#faf8f1;font:16px/1.5 system-ui;overflow-wrap:anywhere}
+  header,footer{text-align:center;background:#163b31;color:#fffaf0;padding:48px 6%}
+  small{font:bold 11px system-ui;letter-spacing:.3em;text-transform:uppercase;color:#e5c688}
+  h1,h2{font:normal clamp(38px,8vw,68px)/1.07 Georgia,serif;letter-spacing:-.035em;margin:18px 0}
+  h2{font-size:34px;margin:0 0 14px}p{white-space:pre-line;margin:6px auto;max-width:48ch}
+  nav{position:sticky;top:0;display:flex;gap:10px;padding:13px max(5%,calc(50% - 360px));overflow:auto;background:#faf8f1;border-bottom:1px solid #203e3426}
+  a{color:inherit;text-underline-offset:4px}nav a{white-space:nowrap;text-decoration:none;border:1px solid #203e3444;border-radius:28px;padding:7px 16px;font-size:14px}
+  nav a:hover,nav a:focus{background:#203e34;color:white}
+  main{width:min(90%,720px);margin:0 auto 60px}section,footer{scroll-margin-top:78px}section{padding-top:36px}
+  article{display:grid;grid-template-columns:1fr auto;gap:0 14px;border-top:1px solid #203e3426;padding:17px 0}
+  article p{margin:5px 0 0;color:#56665d;font-size:15px;grid-column:1/-1}
+  b{font-variant-numeric:tabular-nums;white-space:nowrap;color:#805624}
+  footer a{display:block;padding:7px}footer p{margin:14px auto}
+  </style></head><body>
+  <header><small>La carta</small><h1>${title}</h1><p>${esc(m.intro)}</p></header>
+  <nav aria-label="Categorías">${sections.map((c,i)=>`<a href="#c${i}">${esc(c.name)}</a>`).join('')}<a href="#contacto">Contacto</a></nav>
+  <main>${sections.map((c,i)=>`<section id="c${i}"><h2>${esc(c.name)}</h2>${c.items.map(p=>`<article><strong>${esc(p.name)}</strong><b>${money.format(p.cents/100)}</b>${p.detail?'<p>'+esc(p.detail)+'</p>':''}</article>`).join('')}</section>`).join('')||'<section>Añade productos para verlos aquí.</section>'}</main>
+  <footer id="contacto"><small>Contacto</small><p>${esc(m.address)}</p>
+  ${m.phone?`<a href="tel:${m.phone.replace(/[^+0-9]/g,'')}">${esc(m.phone)}</a>`:''}
+  ${m.email?`<a href="mailto:${esc(encodeURIComponent(m.email).replace('%40','@'))}">${esc(m.email)}</a>`:''}
+  <p>${esc(m.hours)}</p></footer></body></html>`;
+}

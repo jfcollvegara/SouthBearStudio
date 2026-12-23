@@ -32,7 +32,7 @@ const nordaPosts = project.slug === 'norda'
 ---
 <Base title={project.title+' — '+project.subtitle} description={project.description}>
   <main class="sb-case">
-    {project.youtubeId ? <CaboFilm videoId={project.youtubeId} /> : project.slug === 'vanesa-palenzuela' ? <VanesaPortada /> : (
+    {project.youtubeId ? <CaboFilm videoId={project.youtubeId} posterSrc={project.slug === 'cabo-de-gata' ? '/proyectos/cabo-de-gata/portada-film.webp' : undefined} /> : project.slug === 'vanesa-palenzuela' ? <VanesaPortada /> : (
     <figure class="sb-case__hero">
       <img
         src={project.hero}

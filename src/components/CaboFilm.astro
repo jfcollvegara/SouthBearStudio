@@ -1,11 +1,11 @@
 ---
-const {videoId = 'Is4DZ8VzxeI'} = Astro.props;
+const {videoId = 'Is4DZ8VzxeI', posterSrc} = Astro.props;
 const watchUrl = 'https://www.youtube.com/watch?v=' + videoId;
-const poster = 'https://i.ytimg.com/vi/' + videoId + '/maxresdefault.jpg';
+const poster = posterSrc || ('https://i.ytimg.com/vi/' + videoId + '/maxresdefault.jpg');
 ---
-<div class="sb-film" data-film-id={videoId}>
+<div class:list={["sb-film", {"sb-film--custom-poster": Boolean(posterSrc)}]} data-film-id={videoId}>
   <a class="sb-film__poster" href={watchUrl} aria-label="Reproducir Cabo de Gata">
-    <img src={poster} alt="Miniatura del film Cabo de Gata" width="1280" height="720" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+    <img src={poster} alt="Miniatura del film Cabo de Gata" width={posterSrc ? 2048 : 1280} height={posterSrc ? 1017 : 720} loading={posterSrc ? "eager" : "lazy"} fetchpriority={posterSrc ? "high" : "auto"} decoding="async" referrerpolicy="no-referrer" />
     <span class="sb-film__play" aria-hidden="true"><span></span></span>
     <span class="sb-film__format">4K · 01:31</span>
   </a>
@@ -15,6 +15,8 @@ const poster = 'https://i.ytimg.com/vi/' + videoId + '/maxresdefault.jpg';
   .sb-film__poster{display:block;width:100%;height:100%;position:relative;color:white}
   .sb-film__poster img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .65s ease}
   .sb-film__poster:hover img{transform:scale(1.025)}
+  .sb-film--custom-poster:not(.sb-film--playing){aspect-ratio:2048/1017}
+  .sb-film--custom-poster .sb-film__poster img{object-fit:contain;transform:none}
   .sb-film__poster:focus-visible{outline:3px solid #DDFF9A;outline-offset:-5px}
   .sb-film__play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(54px,7vw,100px);aspect-ratio:1;border:1px solid #ffffffb3;border-radius:50%;display:grid;place-items:center;background:#111a;backdrop-filter:blur(12px);transition:background .25s,color .25s;color:#fff}
   .sb-film__play span{width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid currentColor;margin-left:4px}
@@ -38,6 +40,7 @@ const poster = 'https://i.ytimg.com/vi/' + videoId + '/maxresdefault.jpg';
       player.allowFullscreen = true;
       player.referrerPolicy = 'strict-origin-when-cross-origin';
       player.style.cssText = 'display:block;width:100%;height:100%;border:0';
+      container.classList.add('sb-film--playing');
       container.replaceChildren(player);
       player.focus();
     });

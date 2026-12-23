@@ -1,5 +1,13 @@
 // English editorial copy. Business prices and technical product rules do not change.
 export const uiEnglish = {
+  "DOPPIO es un proyecto conceptual de SouthBear Studio para una cafetería de especialidad ficticia. Su identidad retro italiana combina azul cobalto, naranja y crema con fotografía gastronómica y tipografía de gran formato. Diseñamos una web responsive con una carta de 59 productos, pedidos por QR desde 12 mesas y un panel para el personal que permite preparar, servir, liberar mesas y consultar el historial. El sistema es una demostración interactiva sin cobros ni pedidos reales.": "DOPPIO is a SouthBear Studio concept for a fictional specialty coffee shop. Its retro Italian identity blends cobalt blue, orange and cream with food photography and oversized type. We designed a responsive website with 59 menu items, QR ordering from 12 tables and a staff dashboard for preparing and serving orders, freeing tables and reviewing order history. This is an interactive demo with no real orders or payments.",
+  "Diseño web y carta digital para cafetería": "Web design and digital café menu",
+  "Hostelería y restauración": "Hospitality and food service",
+  "Carta digital y pedidos QR": "Digital menu and QR ordering",
+  "Panel de servicio en mesa simulado": "Simulated table service dashboard",
+  "Una cafetería con personalidad. Una carta digital que convierte cada mesa en un punto de pedido.": "A café with personality. A digital menu that turns every table into an ordering point.",
+  "Probar pedido en mesa": "Try table ordering",
+  "Ver panel del personal": "View staff dashboard",
   "Ver web interactiva": "View interactive website",
   "LA ORILLA es un proyecto conceptual de SouthBear Studio para una colección ficticia de apartamentos turísticos junto al Mediterráneo. Diseñamos una experiencia digital inmersiva, con navegación por capítulos, diez páginas independientes, cuatro fichas de alojamiento y un motor de reservas simulado. La fotografía, la tipografía editorial y las animaciones crean una identidad serena que conecta la arquitectura, el paisaje y la experiencia de la estancia.": "LA ORILLA is a SouthBear Studio concept for a fictional collection of holiday apartments on the Mediterranean coast. We designed an immersive digital experience with chapter navigation, ten separate pages, four accommodation detail pages and a simulated booking engine. Photography, editorial typography and animations create a serene identity linking architecture, landscape and the guest experience.",
   "Diseño web para alojamientos turísticos": "Website design for holiday accommodation",

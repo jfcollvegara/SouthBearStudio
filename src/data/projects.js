@@ -98,5 +98,28 @@ export const projects = [
     "website": "https://southbearstudio.com/demos/la-orilla/",
     "websiteLabel": "Ver web interactiva",
     "conceptual": true
+  },
+  {
+    "slug": "doppio",
+    "title": "DOPPIO",
+    "subtitle": "Diseño web y carta digital para cafetería",
+    "country": "España",
+    "year": "2026",
+    "industry": "Hostelería y restauración",
+    "scope": [
+      "Dirección creativa",
+      "Identidad visual digital",
+      "Diseño y desarrollo web responsive",
+      "Carta digital y pedidos QR",
+      "Panel de servicio en mesa simulado"
+    ],
+    "description": "DOPPIO es un proyecto conceptual de SouthBear Studio para una cafetería de especialidad ficticia. Su identidad retro italiana combina azul cobalto, naranja y crema con fotografía gastronómica y tipografía de gran formato. Diseñamos una web responsive con una carta de 59 productos, pedidos por QR desde 12 mesas y un panel para el personal que permite preparar, servir, liberar mesas y consultar el historial. El sistema es una demostración interactiva sin cobros ni pedidos reales.",
+    "hero": "/demos/doppio/assets/hero.webp",
+    "heroAlt": "Café espresso y croissant en una barra naranja de DOPPIO",
+    "cardImage": "/demos/doppio/assets/hero.webp",
+    "cardImageAlt": "DOPPIO · Good coffee. Good mood.",
+    "website": "https://southbearstudio.com/demos/doppio/",
+    "websiteLabel": "Ver web interactiva",
+    "conceptual": true
   }
 ];

@@ -44,6 +44,7 @@ const nordaPosts = project.slug === 'norda'
         decoding="async"
         fetchpriority="high"
       />
+      {project.slug === 'doppio' && <div class="sb-case__doppio-cover"><div>DOPPIO<b>.</b></div><small>GOOD COFFEE. GOOD MOOD.</small></div>}
       {project.slug === 'la-orilla' && <div class="sb-case__orilla-cover"><div>LA ORILLA</div><small>APARTAMENTOS MEDITERRÁNEOS</small><p>Otra forma de estar <em>cerca del mar.</em></p></div>}
     </figure>)}
     <section class="sb-case__information" aria-labelledby="sb-case-title">
@@ -74,11 +75,12 @@ const nordaPosts = project.slug === 'norda'
       </dl>
       <div class="sb-case__story">
         <p>{project.description}</p>
-        {project.website && <a class:list={['sb-case__website',{'sb-case__website--demo':project.slug==='la-orilla'}]} href={project.website}>{project.websiteLabel} <span aria-hidden="true">↗</span></a>}
+        {project.website && <a class:list={['sb-case__website',{'sb-case__website--demo':['la-orilla','doppio'].includes(project.slug)}]} href={project.website}>{project.websiteLabel} <span aria-hidden="true">↗</span></a>}
         {project.conceptual && <span class="sb-case__note">Proyecto conceptual · SouthBear Studio</span>}
       </div>
     </section>
     {project.slug === 'la-orilla' && <LaOrillaShowcase />}
+    {project.slug === 'doppio' && <section class="sb-doppio-showcase"><div><h2>GOOD COFFEE.<br/>GOOD MOOD.</h2><p>Una cafetería con personalidad. Una carta digital que convierte cada mesa en un punto de pedido.</p><a href="https://southbearstudio.com/demos/doppio/#pedir">Probar pedido en mesa</a><a href="https://southbearstudio.com/demos/doppio/#personal">Ver panel del personal</a></div><img src="/demos/doppio/assets/local.webp" alt="Interior de la cafetería DOPPIO" width="1672" height="941" loading="lazy" /></section>}
     {project.slug === 'vanesa-palenzuela' && <><VanesaComparativa /><VanesaConstruccion /><VanesaPaleta /><VanesaTipografiaPrincipal /><VanesaCinea /><VanesaTarjeta /><VanesaFachada /></>}
     {project.paletteImage && (
       <figure class="sb-case__palette">
@@ -292,4 +294,9 @@ const nordaPosts = project.slug === 'norda'
 
   .sb-case__website--demo{display:inline-flex;align-items:center;gap:12px;background:#DDFF9A;color:#151b18;padding:13px 20px;border:1px solid #151b18;border-radius:4px;text-decoration:none;font-weight:650;transition:background .2s,color .2s}
   .sb-case__website--demo:hover,.sb-case__website--demo:focus-visible{background:#151b18;color:#DDFF9A}
+@font-face{font-family:SB-Doppio;src:url('/demos/doppio/assets/display.ttf') format('truetype');font-weight:700;font-display:swap}
+.sb-case__doppio-cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(180deg,#19191915,#19191955);color:#fff2db;gap:16px}
+.sb-case__doppio-cover div{font-family:SB-Doppio,'Arial Narrow',sans-serif;font-size:clamp(64px,21vw,360px);line-height:.75;letter-spacing:-.055em;transform:skew(-6deg);text-shadow:5px 6px 0 #191919;font-weight:700}.sb-case__doppio-cover b{color:#ff632b}.sb-case__doppio-cover small{background:#2444d8;color:#fff2db;font-weight:700;padding:10px 20px;font-size:clamp(10px,1.8vw,22px)}
+.sb-doppio-showcase{display:grid;grid-template-columns:1fr 1fr;color:#2444d8;background:#ff632b;min-height:450px;align-items:stretch}.sb-doppio-showcase>div{padding:clamp(26px,5vw,85px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:18px}.sb-doppio-showcase h2{font-family:SB-Doppio,'Arial Narrow',sans-serif;font-size:clamp(50px,7vw,125px);line-height:.84;letter-spacing:-.04em;margin:0}.sb-doppio-showcase p{font-size:clamp(17px,1.6vw,23px);color:#191919;max-width:460px;margin:0 0 8px}.sb-doppio-showcase a{display:inline-block;color:#fff2db;background:#2444d8;padding:12px 18px;font-weight:700;text-decoration:none;border:2px solid #191919;box-shadow:3px 3px #191919}.sb-doppio-showcase img{width:100%;height:100%;object-fit:cover;min-height:360px}
+@media(max-width:720px){.sb-doppio-showcase{grid-template-columns:1fr}.sb-doppio-showcase img{min-height:0;aspect-ratio:4/3}.sb-case__doppio-cover small{padding:7px 12px}}
 </style>

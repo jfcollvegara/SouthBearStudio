@@ -38,6 +38,7 @@ const placeholders=Array.from({length:12},(_,i)=>{
                     <div class="sb-portfolio__shine" aria-hidden="true"></div>
                   )}
                   {project.slug === 'la-orilla' && <div class="sb-la-orilla-card"><span>LA ORILLA</span><small>APARTAMENTOS MEDITERRÁNEOS</small></div>}
+                  {project.slug === 'doppio' && <div class="sb-doppio-card"><span>DOPPIO<b>.</b></span><small>GOOD COFFEE. GOOD MOOD.</small></div>}
                 </div>
                 <h2>{project.title}</h2>
               </a>
@@ -89,4 +90,8 @@ const placeholders=Array.from({length:12},(_,i)=>{
 .sb-la-orilla-card{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;background:linear-gradient(180deg,rgba(18,38,43,.16),rgba(17,35,39,.32));gap:10px}
 .sb-la-orilla-card span{font-family:Georgia,serif;font-weight:400;font-size:clamp(28px,4vw,70px);letter-spacing:.13em;line-height:1}
 .sb-la-orilla-card small{font-size:clamp(8px,.72vw,12px);letter-spacing:.2em}
+@font-face{font-family:SB-Doppio;src:url('/demos/doppio/assets/display.ttf') format('truetype');font-weight:700;font-display:swap}
+.sb-doppio-card{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(180deg,#19191918,#19191955);color:#fff2db;gap:12px;container-type:inline-size}
+.sb-doppio-card span{font-family:SB-Doppio,'Arial Narrow',sans-serif;font-weight:700;font-size:clamp(48px,23cqw,180px);letter-spacing:-.05em;line-height:.8;transform:skew(-6deg);text-shadow:3px 4px 0 #191919}
+.sb-doppio-card b{color:#ff632b}.sb-doppio-card small{padding:7px 12px;color:#fff2db;background:#2444d8;font-weight:750;font-size:clamp(9px,3cqw,16px)}
 </style>

@@ -74,7 +74,7 @@ const nordaPosts = project.slug === 'norda'
       </dl>
       <div class="sb-case__story">
         <p>{project.description}</p>
-        {project.website && <a class="sb-case__website" href={project.website}>{project.websiteLabel} <span aria-hidden="true">↗</span></a>}
+        {project.website && <a class:list={['sb-case__website',{'sb-case__website--demo':project.slug==='la-orilla'}]} href={project.website}>{project.websiteLabel} <span aria-hidden="true">↗</span></a>}
         {project.conceptual && <span class="sb-case__note">Proyecto conceptual · SouthBear Studio</span>}
       </div>
     </section>
@@ -289,4 +289,7 @@ const nordaPosts = project.slug === 'norda'
   .sb-case__orilla-cover div{font-size:clamp(30px,5.5vw,110px);letter-spacing:.14em;line-height:1.05;font-weight:400}
   .sb-case__orilla-cover small{font-family:Arial,sans-serif;font-size:clamp(8px,.85vw,15px);letter-spacing:.25em;margin-top:8px}
   .sb-case__orilla-cover p{font-size:clamp(15px,2.4vw,46px);margin:clamp(10px,2vw,30px) 0 0}
+
+  .sb-case__website--demo{display:inline-flex;align-items:center;gap:12px;background:#DDFF9A;color:#151b18;padding:13px 20px;border:1px solid #151b18;border-radius:4px;text-decoration:none;font-weight:650;transition:background .2s,color .2s}
+  .sb-case__website--demo:hover,.sb-case__website--demo:focus-visible{background:#151b18;color:#DDFF9A}
 </style>

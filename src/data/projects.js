@@ -95,6 +95,8 @@ export const projects = [
     "heroAlt": "Arquitectura mediterránea de LA ORILLA junto al mar",
     "cardImage": "/proyectos/la-orilla/portada.webp",
     "cardImageAlt": "LA ORILLA · Apartamentos mediterráneos",
+    "website": "https://southbearstudio.com/demos/la-orilla/",
+    "websiteLabel": "Ver web interactiva",
     "conceptual": true
   }
 ];

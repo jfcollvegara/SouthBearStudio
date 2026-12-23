@@ -1,5 +1,6 @@
 // English editorial copy. Business prices and technical product rules do not change.
 export const uiEnglish = {
+  "Ver web interactiva": "View interactive website",
   "LA ORILLA es un proyecto conceptual de SouthBear Studio para una colección ficticia de apartamentos turísticos junto al Mediterráneo. Diseñamos una experiencia digital inmersiva, con navegación por capítulos, diez páginas independientes, cuatro fichas de alojamiento y un motor de reservas simulado. La fotografía, la tipografía editorial y las animaciones crean una identidad serena que conecta la arquitectura, el paisaje y la experiencia de la estancia.": "LA ORILLA is a SouthBear Studio concept for a fictional collection of holiday apartments on the Mediterranean coast. We designed an immersive digital experience with chapter navigation, ten separate pages, four accommodation detail pages and a simulated booking engine. Photography, editorial typography and animations create a serene identity linking architecture, landscape and the guest experience.",
   "Diseño web para alojamientos turísticos": "Website design for holiday accommodation",
   "LA ORILLA — Diseño web para alojamientos turísticos": "LA ORILLA — Website design for holiday accommodation",

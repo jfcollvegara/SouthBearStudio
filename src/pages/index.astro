@@ -6,6 +6,7 @@ import {catalog} from '../data/catalog.js';
 const root=import.meta.env.BASE_URL.replace(/\/$/,'');
 const link=(path)=>root+path;
 const coverVideo=link('/southbear-film-pingpong.mp4');
+const bannerVideo=link('/southbear-banner-web.mp4');
 const serviceLabels={
   'diseno-web':'Diseño y desarrollo web',
   'branding':'Logotipos e identidad visual',
@@ -23,7 +24,7 @@ const serviceDescriptions={
 ---
 <Base title="SOUTHBEAR STUDIO" description="SOUTHBEAR STUDIO. Diseño web, branding, diseño gráfico, soluciones QR/NFC y producción audiovisual desde Murcia." landing={true}>
   <section class="kb-wordmark" aria-label="SOUTHBEAR STUDIO">
-    <video class="kb-hero-bear-video" muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true"><source src={coverVideo} type="video/mp4"/></video>
+    <video class="kb-hero-bear-video" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true"><source src={bannerVideo} type="video/mp4"/></video>
     <div class="kb-wordmark-container">
       <img src={link('/southbear-logo.svg')} alt="SOUTHBEAR STUDIO"/>
     </div>

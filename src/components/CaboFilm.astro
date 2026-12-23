@@ -1,13 +1,13 @@
 ---
 const {videoId = 'Is4DZ8VzxeI'} = Astro.props;
 const watchUrl = 'https://www.youtube.com/watch?v=' + videoId;
-const poster = 'https://i.ytimg.com/vi/' + videoId + '/hqdefault.jpg';
+const poster = 'https://i.ytimg.com/vi/' + videoId + '/maxresdefault.jpg';
 ---
 <div class="sb-film" data-film-id={videoId}>
   <a class="sb-film__poster" href={watchUrl} aria-label="Reproducir Cabo de Gata">
-    <img src={poster} alt="Miniatura del film Cabo de Gata" width="480" height="360" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+    <img src={poster} alt="Miniatura del film Cabo de Gata" width="1280" height="720" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
     <span class="sb-film__play" aria-hidden="true"><span></span></span>
-    <span class="sb-film__format">4K · 01:36</span>
+    <span class="sb-film__format">4K · 01:31</span>
   </a>
 </div>
 <style>

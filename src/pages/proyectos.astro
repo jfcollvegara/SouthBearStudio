@@ -18,7 +18,6 @@ const placeholders=Array.from({length:12},(_,i)=>{
             {project.slug ? (
               <a class="sb-portfolio__link" href={'/proyectos/'+project.slug+'/'} aria-label={'Ver proyecto '+project.title}>
                 <div class:list={['sb-portfolio__glass',{'sb-portfolio__glass--art':Boolean(project.cardVideo||project.cardImage)}]}>
-                  {project.youtubeId && <span class="sb-portfolio__film-icon" aria-hidden="true">▶</span>}
                   {project.cardVideo ? (
                     <video
                       class="sb-portfolio__artwork sb-portfolio__artwork--video"
@@ -34,7 +33,7 @@ const placeholders=Array.from({length:12},(_,i)=>{
                       <source src={project.cardVideo} type="video/mp4" />
                     </video>
                   ) : project.cardImage ? (
-                    <img class="sb-portfolio__artwork" src={project.cardImage} alt={project.cardImageAlt||project.title} width={project.youtubeId?1280:2000} height={project.youtubeId?720:2000} loading="lazy" decoding="async" />
+                    <img class="sb-portfolio__artwork" src={project.cardImage} alt={project.cardImageAlt||project.title} width={project.slug==='cabo-de-gata'?864:2000} height={project.slug==='cabo-de-gata'?1536:2000} loading="lazy" decoding="async" />
                   ) : (
                     <div class="sb-portfolio__shine" aria-hidden="true"></div>
                   )}
@@ -78,9 +77,8 @@ const placeholders=Array.from({length:12},(_,i)=>{
 /* El MP4 se sirve directamente: sin transcodificar ni cambiar su calidad original. */
 .sb-portfolio__artwork--video{object-fit:cover;background:#f2e6d8;pointer-events:none}
 
-.sb-portfolio__link[href="/proyectos/cabo-de-gata/"] .sb-portfolio__glass--art{background:#000}
-.sb-portfolio__link[href="/proyectos/cabo-de-gata/"] .sb-portfolio__artwork{object-fit:contain}
-.sb-portfolio__film-icon{position:absolute;z-index:2;display:grid;place-items:center;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;aspect-ratio:1;border-radius:50%;border:1px solid #fff9;background:#0009;color:#fff;font-size:20px;backdrop-filter:blur(8px);pointer-events:none}
+.sb-portfolio__link[href="/proyectos/cabo-de-gata/"] .sb-portfolio__glass--art{background:#83cbe5}
+.sb-portfolio__link[href="/proyectos/cabo-de-gata/"] .sb-portfolio__artwork{object-fit:cover;object-position:center 35%}
 .sb-portfolio__shine{position:absolute;inset:0;pointer-events:none;border-radius:0;background:linear-gradient(145deg,rgba(255,255,255,.17) 0,transparent 29%,transparent 75%,rgba(255,255,255,.055) 100%)}
 .sb-portfolio__item h2{font-family:'Space Grotesk Variable',system-ui,sans-serif;font-weight:550;font-size:clamp(17px,1.8vw,27px);letter-spacing:-.045em;line-height:1.35;margin:18px 3px 0;color:#1d2922}
 @media(max-width:850px){.sb-portfolio__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

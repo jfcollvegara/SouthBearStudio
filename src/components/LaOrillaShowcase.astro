@@ -20,12 +20,12 @@ const rooms = [
     </div>
     <div class="orilla-list">
       <div class="orilla-list-title"><h3>Tu espacio.<br/><em>Tu horizonte.</em></h3><p>Cuatro alojamientos, cuatro formas de vivir la costa.</p></div>
-      <div class="orilla-grid">{rooms.map(room => <article><img src={'/proyectos/la-orilla/'+room.image} alt={room.name} loading="lazy" decoding="async" width="512" height="340"/><div><h4>{room.name}</h4><p>{room.meta}</p><small>{room.price}</small></div></article>)}</div>
+      <div class="orilla-grid">{rooms.map(room => <article><img src={'/proyectos/la-orilla/'+room.image+'?v=2'} alt={room.name} loading="lazy" decoding="async" width="1672" height="941"/><div><h4>{room.name}</h4><p>{room.meta}</p><small>{room.price}</small></div></article>)}</div>
     </div>
   </div>
   <div class="orilla-booking">
     <div class="orilla-booking-copy"><p>LA ORILLA</p><h2>Tu escapada empieza aquí.</h2><ul><li>Consulta de disponibilidad</li><li>Selección de apartamento</li><li>Extras y confirmación</li></ul></div>
-    <div class="orilla-booking-ui"><p class="orilla-ui-brand">LA ORILLA</p><h3>Tu escapada</h3><div class="orilla-steps"><span>Fechas</span><span>Alojamiento</span><span>Extras</span><span>Confirmación</span></div><img src="/proyectos/la-orilla/horizonte.webp" alt="Horizonte" loading="lazy" decoding="async" width="512" height="340"/><h4>Horizonte</h4><p>3 noches · 2 huéspedes</p><div class="orilla-total"><span>Total estimado</span><strong>675 €</strong></div><small>Interfaz de demostración. No admite reservas reales.</small></div>
+    <div class="orilla-booking-ui"><p class="orilla-ui-brand">LA ORILLA</p><h3>Tu escapada</h3><div class="orilla-steps"><span>Fechas</span><span>Alojamiento</span><span>Extras</span><span>Confirmación</span></div><img src="/proyectos/la-orilla/horizonte.webp?v=2" alt="Horizonte" loading="lazy" decoding="async" width="1672" height="941"/><h4>Horizonte</h4><p>3 noches · 2 huéspedes</p><div class="orilla-total"><span>Total estimado</span><strong>675 €</strong></div><small>Interfaz de demostración. No admite reservas reales.</small></div>
   </div>
 </section>
 <style>

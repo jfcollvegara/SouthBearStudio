@@ -37,6 +37,7 @@ const placeholders=Array.from({length:12},(_,i)=>{
                   ) : (
                     <div class="sb-portfolio__shine" aria-hidden="true"></div>
                   )}
+                  {project.slug === 'la-orilla' && <div class="sb-la-orilla-card"><span>LA ORILLA</span><small>APARTAMENTOS MEDITERRÁNEOS</small></div>}
                 </div>
                 <h2>{project.title}</h2>
               </a>
@@ -84,4 +85,8 @@ const placeholders=Array.from({length:12},(_,i)=>{
 @media(max-width:850px){.sb-portfolio__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:530px){.sb-portfolio{padding:72px 0 75px}.sb-portfolio__inner{width:calc(100% - 20px)}.sb-portfolio h1{font-size:clamp(55px,13vw,80px);margin-bottom:34px}.sb-portfolio__grid{grid-template-columns:1fr;row-gap:28px}.sb-portfolio__item h2{font-size:21px;margin-top:13px}}
 @media(prefers-reduced-motion:reduce){.sb-portfolio__glass{transition:none}}
+
+.sb-la-orilla-card{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;background:linear-gradient(180deg,rgba(18,38,43,.16),rgba(17,35,39,.32));gap:10px}
+.sb-la-orilla-card span{font-family:Georgia,serif;font-weight:400;font-size:clamp(28px,4vw,70px);letter-spacing:.13em;line-height:1}
+.sb-la-orilla-card small{font-size:clamp(8px,.72vw,12px);letter-spacing:.2em}
 </style>

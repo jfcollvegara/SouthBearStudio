@@ -1,0 +1,71 @@
+---
+const rooms = [
+  {name:'Arena',image:'arena.webp',price:'Desde 85 € / noche',meta:'2 huéspedes · 35 m²'},
+  {name:'Brisa',image:'brisa.webp',price:'Desde 115 € / noche',meta:'2 huéspedes · 48 m²'},
+  {name:'Salitre',image:'salitre.webp',price:'Desde 155 € / noche',meta:'4 huéspedes · 75 m²'},
+  {name:'Horizonte',image:'horizonte.webp',price:'Desde 225 € / noche',meta:'4 huéspedes · 95 m²'}
+];
+---
+<section class="orilla-showcase" aria-label="Vistas del diseño de LA ORILLA">
+  <div class="orilla-intro">
+    <p>DISEÑO WEB · LA ORILLA</p>
+    <h2>Explora la experiencia digital</h2>
+    <span>Diseño editorial y navegación por capítulos</span>
+  </div>
+  <div class="orilla-browser">
+    <div class="orilla-browser-bar"><span></span><span></span><span></span><span class="orilla-address">LA ORILLA / VISTA DE DISEÑO</span></div>
+    <div class="orilla-screen">
+      <div class="orilla-top"><span>Menú</span><span>LA ORILLA</span><span>Reservar</span></div>
+      <div class="orilla-home"><p>CABO DE GATA, ALMERÍA</p><h3>Otra forma de estar<br/><em>cerca del mar.</em></h3></div>
+    </div>
+    <div class="orilla-list">
+      <div class="orilla-list-title"><h3>Tu espacio.<br/><em>Tu horizonte.</em></h3><p>Cuatro alojamientos, cuatro formas de vivir la costa.</p></div>
+      <div class="orilla-grid">{rooms.map(room => <article><img src={'/proyectos/la-orilla/'+room.image} alt={room.name} loading="lazy" decoding="async" width="512" height="340"/><div><h4>{room.name}</h4><p>{room.meta}</p><small>{room.price}</small></div></article>)}</div>
+    </div>
+  </div>
+  <div class="orilla-booking">
+    <div class="orilla-booking-copy"><p>LA ORILLA</p><h2>Tu escapada empieza aquí.</h2><ul><li>Consulta de disponibilidad</li><li>Selección de apartamento</li><li>Extras y confirmación</li></ul></div>
+    <div class="orilla-booking-ui"><p class="orilla-ui-brand">LA ORILLA</p><h3>Tu escapada</h3><div class="orilla-steps"><span>Fechas</span><span>Alojamiento</span><span>Extras</span><span>Confirmación</span></div><img src="/proyectos/la-orilla/horizonte.webp" alt="Horizonte" loading="lazy" decoding="async" width="512" height="340"/><h4>Horizonte</h4><p>3 noches · 2 huéspedes</p><div class="orilla-total"><span>Total estimado</span><strong>675 €</strong></div><small>Interfaz de demostración. No admite reservas reales.</small></div>
+  </div>
+</section>
+<style>
+  .orilla-showcase{color:#253e43;background:#f5f1e8;padding:clamp(45px,7vw,120px) clamp(18px,7vw,120px);font-family:Arial,sans-serif}
+  .orilla-intro{max-width:950px;margin:0 auto 46px;text-align:center}
+  .orilla-intro>p,.orilla-booking-copy>p{font-size:12px;letter-spacing:.19em;font-weight:600;margin:0 0 18px}
+  .orilla-intro h2,.orilla-booking-copy h2{font:400 clamp(36px,5vw,76px)/1.02 Georgia,serif;letter-spacing:-.05em;margin:0 0 18px}
+  .orilla-intro span{font-size:18px}
+  .orilla-browser{max-width:1320px;margin:auto;background:#fff;border:1px solid #253e4325;box-shadow:0 20px 70px #253e431a;overflow:hidden;border-radius:12px}
+  .orilla-browser-bar{padding:10px 15px;display:flex;align-items:center;gap:7px;background:#ece9e1;color:#253e43}
+  .orilla-browser-bar>span:not(.orilla-address){width:8px;height:8px;border-radius:50%;background:#a89a80}
+  .orilla-address{margin:auto;font-size:10px;letter-spacing:.1em}
+  .orilla-screen{background:linear-gradient(180deg,#172e3566,#101b2025 40%,#152e3690),url('/proyectos/la-orilla/hero.webp') center/cover;aspect-ratio:16/9;color:white;position:relative;display:grid;place-items:center}
+  .orilla-top{position:absolute;inset:0 0 auto;padding:clamp(8px,2vw,24px) 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff62;font-size:clamp(9px,1vw,15px)}
+  .orilla-top span:nth-child(2){font:400 clamp(14px,2vw,27px) Georgia,serif;letter-spacing:.15em}
+  .orilla-home{text-align:center;padding:20px}
+  .orilla-home p{font-size:clamp(9px,1vw,14px);letter-spacing:.16em;margin:0 0 18px}
+  .orilla-home h3{font:400 clamp(26px,5.1vw,82px)/.95 Georgia,serif;margin:0;letter-spacing:-.055em}
+  .orilla-list{background:#e8e0d1;padding:clamp(20px,4vw,60px)}
+  .orilla-list-title{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:26px}
+  .orilla-list-title h3{font:400 clamp(35px,4.5vw,66px)/.95 Georgia,serif;margin:0;letter-spacing:-.06em}
+  .orilla-list-title p{max-width:230px;font-size:14px;margin:0}
+  .orilla-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .orilla-grid article{min-width:0;background:#f5f1e8}
+  .orilla-grid img{width:100%;height:auto;aspect-ratio:1.5;object-fit:cover;display:block}
+  .orilla-grid article>div{padding:14px}
+  .orilla-grid h4{font:400 clamp(24px,2.5vw,40px)/1 Georgia,serif;margin:0 0 7px}
+  .orilla-grid p,.orilla-grid small{margin:0;font-size:12px;line-height:1.4}
+  .orilla-booking{max-width:1100px;margin:clamp(45px,8vw,95px) auto 0;display:grid;grid-template-columns:1fr minmax(0,400px);gap:clamp(25px,7vw,100px);align-items:center}
+  .orilla-booking-copy ul{list-style:none;padding:0;margin:25px 0 0;font-size:18px}
+  .orilla-booking-copy li{border-top:1px solid #253e4333;padding:14px 0}
+  .orilla-booking-ui{background:#fffaf0;border:1px solid #253e4330;padding:24px;box-shadow:0 20px 70px #253e4318}
+  .orilla-ui-brand{font-size:11px;letter-spacing:.18em;margin:0}
+  .orilla-booking-ui h3{font:400 36px/1 Georgia,serif;margin:8px 0 20px}
+  .orilla-steps{display:flex;justify-content:space-between;gap:5px;border-bottom:1px solid #253e4333;font-size:12px;margin-bottom:18px;padding-bottom:10px}
+  .orilla-steps span:last-child{font-weight:bold}
+  .orilla-booking-ui img{width:100%;height:auto;aspect-ratio:2/1;object-fit:cover}
+  .orilla-booking-ui h4{font:400 30px Georgia,serif;margin:12px 0 0}
+  .orilla-booking-ui p{font-size:14px;margin:0 0 12px}
+  .orilla-total{border-top:1px solid #253e4333;display:flex;justify-content:space-between;font-size:17px;padding:18px 0}
+  .orilla-booking-ui small{font-size:12px;display:block}
+  @media(max-width:700px){.orilla-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.orilla-list-title{display:block}.orilla-list-title p{margin-top:12px}.orilla-booking{grid-template-columns:1fr}.orilla-booking-ui{max-width:400px;width:100%;margin:auto}}
+</style>

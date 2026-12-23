@@ -75,5 +75,26 @@ export const projects = [
     youtubeId: 'Is4DZ8VzxeI',
     website: 'https://www.youtube.com/watch?v=Is4DZ8VzxeI',
     websiteLabel: 'Ver en YouTube'
+  },
+  {
+    "slug": "la-orilla",
+    "title": "LA ORILLA",
+    "subtitle": "Diseño web para alojamientos turísticos",
+    "country": "España",
+    "year": "2026",
+    "industry": "Turismo y hostelería",
+    "scope": [
+      "Dirección creativa",
+      "Identidad visual digital",
+      "Diseño y desarrollo web responsive",
+      "Diseño UX/UI",
+      "Motor de reservas simulado"
+    ],
+    "description": "LA ORILLA es un proyecto conceptual de SouthBear Studio para una colección ficticia de apartamentos turísticos junto al Mediterráneo. Diseñamos una experiencia digital inmersiva, con navegación por capítulos, diez páginas independientes, cuatro fichas de alojamiento y un motor de reservas simulado. La fotografía, la tipografía editorial y las animaciones crean una identidad serena que conecta la arquitectura, el paisaje y la experiencia de la estancia.",
+    "hero": "/proyectos/la-orilla/hero.webp",
+    "heroAlt": "Arquitectura mediterránea de LA ORILLA junto al mar",
+    "cardImage": "/proyectos/la-orilla/portada.webp",
+    "cardImageAlt": "LA ORILLA · Apartamentos mediterráneos",
+    "conceptual": true
   }
 ];

@@ -11,6 +11,7 @@ import VanesaComparativa from '../../components/VanesaComparativa.astro';
 import VanesaPortada from '../../components/VanesaPortada.astro';
 import Base from '../../layouts/Base.astro';
 import CaboFilm from '../../components/CaboFilm.astro';
+import LaOrillaShowcase from '../../components/LaOrillaShowcase.astro';
 import {projects} from '../../data/projects.js';
 
 export function getStaticPaths() {
@@ -43,6 +44,7 @@ const nordaPosts = project.slug === 'norda'
         decoding="async"
         fetchpriority="high"
       />
+      {project.slug === 'la-orilla' && <div class="sb-case__orilla-cover"><div>LA ORILLA</div><small>APARTAMENTOS MEDITERRÁNEOS</small><p>Otra forma de estar <em>cerca del mar.</em></p></div>}
     </figure>)}
     <section class="sb-case__information" aria-labelledby="sb-case-title">
       <div class="sb-case__identity">
@@ -76,6 +78,7 @@ const nordaPosts = project.slug === 'norda'
         {project.conceptual && <span class="sb-case__note">Proyecto conceptual · SouthBear Studio</span>}
       </div>
     </section>
+    {project.slug === 'la-orilla' && <LaOrillaShowcase />}
     {project.slug === 'vanesa-palenzuela' && <><VanesaComparativa /><VanesaConstruccion /><VanesaPaleta /><VanesaTipografiaPrincipal /><VanesaCinea /><VanesaTarjeta /><VanesaFachada /></>}
     {project.paletteImage && (
       <figure class="sb-case__palette">
@@ -117,6 +120,7 @@ const nordaPosts = project.slug === 'norda'
     color:#080908;
   }
   .sb-case__hero {
+    position:relative;
     display:block;
     width:100%;
     margin:0;
@@ -280,4 +284,9 @@ const nordaPosts = project.slug === 'norda'
     .sb-case__story p {font-size:18px;line-height:1.5}
     .sb-case__note {margin-top:25px}
   }
+
+  .sb-case__orilla-cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:24px;background:linear-gradient(180deg,#172e3560,#101b2025 40%,#152e3670);font-family:Georgia,serif}
+  .sb-case__orilla-cover div{font-size:clamp(30px,5.5vw,110px);letter-spacing:.14em;line-height:1.05;font-weight:400}
+  .sb-case__orilla-cover small{font-family:Arial,sans-serif;font-size:clamp(8px,.85vw,15px);letter-spacing:.25em;margin-top:8px}
+  .sb-case__orilla-cover p{font-size:clamp(15px,2.4vw,46px);margin:clamp(10px,2vw,30px) 0 0}
 </style>

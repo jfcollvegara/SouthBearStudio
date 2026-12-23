@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import CaboFilm from '../components/CaboFilm.astro';
 import '../styles/home-kolibri.css';
 import {catalog} from '../data/catalog.js';
 const root=import.meta.env.BASE_URL.replace(/\/$/,'');
@@ -127,6 +128,19 @@ const serviceDescriptions={
     ))}
   </section>
 
+  <section class="kb-featured-film" aria-labelledby="kb-film-title">
+    <div class="kb-featured-film__heading">
+      <p>Proyecto destacado</p>
+      <h2 id="kb-film-title">Cabo de Gata</h2>
+    </div>
+    <CaboFilm />
+    <div class="kb-featured-film__caption">
+      <p>Producción audiovisual · Almería</p>
+      <a href={link('/proyectos/cabo-de-gata/')}>Descubrir proyecto <span aria-hidden="true">↗</span></a>
+    </div>
+    <a class="kb-featured-film__fallback" href="https://www.youtube.com/watch?v=Is4DZ8VzxeI">Ver en YouTube</a>
+  </section>
+
   <!-- Bloque 04: nuestra forma de trabajar. El portfolio tiene su propia página. -->
   <section class="kb-process" aria-labelledby="kb-process-title">
     <div class="kb-process-intro">
@@ -156,6 +170,17 @@ const serviceDescriptions={
 </Base>
 
 <style>
+  .kb-featured-film{width:min(1820px,calc(100% - clamp(40px,7vw,140px)));margin:0 auto;padding:clamp(64px,9vw,150px) 0}
+  .kb-featured-film__heading{margin-bottom:clamp(18px,3vw,40px)}
+  .kb-featured-film__heading p{margin:0 0 10px;font-size:clamp(13px,1vw,17px);font-weight:650}
+  .kb-featured-film__heading h2{margin:0;font:600 clamp(48px,8vw,112px)/.95 'Space Grotesk Variable',sans-serif;letter-spacing:-.08em}
+  .kb-featured-film__caption{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:clamp(16px,2vw,26px)}
+  .kb-featured-film__caption p{margin:0;color:#333;font-size:clamp(14px,1.3vw,20px)}
+  .kb-featured-film__caption a{color:#111;font-weight:650;padding:8px 0;border-bottom:1px solid #111}
+  .kb-featured-film__caption a:hover{color:#526340}
+  .kb-featured-film__fallback{display:inline-block;font-size:13px;color:#444;margin-top:12px;text-decoration:underline;text-underline-offset:3px}
+  .kb-featured-film__caption a span{margin-left:10px}
+
   /* Safari iOS: nunca mostrar el botón nativo sobre el vídeo decorativo. */
   .kb-hero-bear-video::-webkit-media-controls,
   .kb-hero-bear-video::-webkit-media-controls-panel,

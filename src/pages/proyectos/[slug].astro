@@ -10,6 +10,7 @@ import VanesaPaleta from '../../components/VanesaPaleta.astro';
 import VanesaComparativa from '../../components/VanesaComparativa.astro';
 import VanesaPortada from '../../components/VanesaPortada.astro';
 import Base from '../../layouts/Base.astro';
+import CaboFilm from '../../components/CaboFilm.astro';
 import {projects} from '../../data/projects.js';
 
 export function getStaticPaths() {
@@ -31,7 +32,7 @@ const nordaPosts = project.slug === 'norda'
 ---
 <Base title={project.title+' — '+project.subtitle} description={project.description}>
   <main class="sb-case">
-    {project.slug === 'vanesa-palenzuela' ? <VanesaPortada /> : (
+    {project.youtubeId ? <CaboFilm videoId={project.youtubeId} /> : project.slug === 'vanesa-palenzuela' ? <VanesaPortada /> : (
     <figure class="sb-case__hero">
       <img
         src={project.hero}

@@ -60,5 +60,20 @@ export const projects = [
     description: 'Rediseñamos la marca de Vanesa Palenzuela para darle una expresión más sofisticada y acercar su imagen al trabajo que realiza en belleza terapéutica. El nuevo símbolo nace de la hoja de ginkgo biloba. Sus hojas se han utilizado tradicionalmente para aliviar la sensación de pesadez en las piernas asociada a molestias circulatorias leves. Su característica forma de abanico, repetida cuatro veces, da al logotipo un vínculo con el cuidado y el bienestar.',
     cardImage: '/proyectos/vanesa-palenzuela/portada.svg',
     cardImageAlt: 'Vanesa Palenzuela · Belleza Terapéutica'
+  },
+  {
+    slug: 'cabo-de-gata',
+    title: 'Cabo de Gata',
+    subtitle: 'Producción audiovisual',
+    country: 'España',
+    year: '2026',
+    industry: 'Cine y paisaje',
+    scope: ['Dirección creativa', 'Grabación', 'Montaje y etalonaje'],
+    description: "Una pieza audiovisual propia de SouthBear Studio que recorre los paisajes del Parque Natural de Cabo de Gata-Níjar, en Almería. Una mirada cinematográfica al encuentro entre el mar, la tierra y la luz, a través de la fotografía, el ritmo del montaje y el color.",
+    cardImage: 'https://i.ytimg.com/vi/Is4DZ8VzxeI/hqdefault.jpg',
+    cardImageAlt: 'Miniatura del film Cabo de Gata',
+    youtubeId: 'Is4DZ8VzxeI',
+    website: 'https://www.youtube.com/watch?v=Is4DZ8VzxeI',
+    websiteLabel: 'Ver en YouTube'
   }
 ];

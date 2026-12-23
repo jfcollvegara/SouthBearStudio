@@ -1,5 +1,17 @@
 // English editorial copy. Business prices and technical product rules do not change.
 export const uiEnglish = {
+  "Proyecto destacado": "Featured project",
+  "Descubrir proyecto": "Discover project",
+  "Producción audiovisual · Almería": "Film production · Almería",
+  "Reproducir Cabo de Gata": "Play Cabo de Gata",
+  "Miniatura del film Cabo de Gata": "Cabo de Gata film thumbnail",
+  "Ver en YouTube": "Watch on YouTube",
+  "Cine y paisaje": "Film and landscape",
+  "Dirección creativa": "Creative direction",
+  "Grabación": "Filming",
+  "Montaje y etalonaje": "Editing and colour grading",
+  "Cabo de Gata — Producción audiovisual": "Cabo de Gata — Film production",
+  "Una pieza audiovisual propia de SouthBear Studio que recorre los paisajes del Parque Natural de Cabo de Gata-Níjar, en Almería. Una mirada cinematográfica al encuentro entre el mar, la tierra y la luz, a través de la fotografía, el ritmo del montaje y el color.": "An independent SouthBear Studio film exploring the landscapes of the Cabo de Gata-Níjar Natural Park in Almería. A cinematic look at the meeting of sea, land and light through photography, editing rhythm and colour.",
   "Web oficial de la liga": "Official league website",
   "Simracing y deportes electrónicos": "Sim racing and esports",
   "Calendario, resultados y clasificaciones": "Calendar, results and standings",

@@ -1,0 +1,45 @@
+---
+const {videoId = 'Is4DZ8VzxeI'} = Astro.props;
+const watchUrl = 'https://www.youtube.com/watch?v=' + videoId;
+const poster = 'https://i.ytimg.com/vi/' + videoId + '/hqdefault.jpg';
+---
+<div class="sb-film" data-film-id={videoId}>
+  <a class="sb-film__poster" href={watchUrl} aria-label="Reproducir Cabo de Gata">
+    <img src={poster} alt="Miniatura del film Cabo de Gata" width="480" height="360" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+    <span class="sb-film__play" aria-hidden="true"><span></span></span>
+    <span class="sb-film__format">4K · 01:36</span>
+  </a>
+</div>
+<style>
+  .sb-film{width:100%;aspect-ratio:16/9;position:relative;background:#141a16;overflow:hidden}
+  .sb-film__poster{display:block;width:100%;height:100%;position:relative;color:white}
+  .sb-film__poster img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .65s ease}
+  .sb-film__poster:hover img{transform:scale(1.025)}
+  .sb-film__poster:focus-visible{outline:3px solid #DDFF9A;outline-offset:-5px}
+  .sb-film__play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(54px,7vw,100px);aspect-ratio:1;border:1px solid #ffffffb3;border-radius:50%;display:grid;place-items:center;background:#111a;backdrop-filter:blur(12px);transition:background .25s,color .25s;color:#fff}
+  .sb-film__play span{width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid currentColor;margin-left:4px}
+  .sb-film__poster:hover .sb-film__play,.sb-film__poster:focus-visible .sb-film__play{background:#DDFF9A;color:#111}
+  .sb-film__format{position:absolute;right:clamp(12px,2vw,26px);bottom:clamp(12px,2vw,26px);padding:7px 10px;background:#111b;color:#fff;font-size:clamp(11px,1vw,15px);font-weight:600;letter-spacing:.04em}
+  @media(prefers-reduced-motion:reduce){.sb-film__poster img,.sb-film__play{transition:none}}
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-film-id]').forEach((container) => {
+    const poster = container.querySelector<HTMLAnchorElement>('.sb-film__poster');
+    if (!poster) return;
+    poster.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      const id = container.dataset.filmId;
+      if (!id || !/^[a-zA-Z0-9_-]{11}$/.test(id)) return;
+      const player = document.createElement('iframe');
+      player.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&playsinline=1&rel=0';
+      player.title = poster.getAttribute('aria-label') || 'Cabo de Gata';
+      player.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen; web-share';
+      player.allowFullscreen = true;
+      player.referrerPolicy = 'strict-origin-when-cross-origin';
+      player.style.cssText = 'display:block;width:100%;height:100%;border:0';
+      container.replaceChildren(player);
+      player.focus();
+    });
+  });
+</script>

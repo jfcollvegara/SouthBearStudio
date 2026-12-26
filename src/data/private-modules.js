@@ -13,7 +13,8 @@ export const privateNavigation = [
     {slug:'campanas',title:'Campañas promocionales',icon:'file-text'},
     {slug:'plantillas-correo',title:'Plantillas de correo',icon:'file-text'},
     {slug:'facturas',title:'Facturación',icon:'receipt'},
-    {slug:'contabilidad',title:'Contabilidad',icon:'book-open'}
+    {slug:'contabilidad',title:'Contabilidad',icon:'book-open'},
+    {slug:'proteccion-datos',title:'Protección de datos',icon:'shield-check'}
   ]}
 ];
 
@@ -22,6 +23,7 @@ export const privateNavigation = [
 // Iconos lineales del sistema de gestión (mismo lenguaje audiovisual).
 export const privateIcons = {
   'layout-dashboard':['M3 3h7v7H3z','M14 3h7v7h-7z','M3 14h7v7H3z','M14 14h7v7h-7z'],
+  'shield-check':['M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z','m9 12 2 2 4-4'],
   'users':['M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2','M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z','M22 21v-2a4 4 0 0 0-3-3.87','M16 3.13a4 4 0 0 1 0 7.75'],
   'target':['M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z','M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10z','M12 12h.01'],
   'file-text':['M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z','M14 2v6h6','M8 13h8','M8 17h8'],

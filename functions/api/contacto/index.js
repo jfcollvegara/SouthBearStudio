@@ -58,7 +58,7 @@ export const onRequestPost=async({request,env})=>{
   if(!safe(phone,40)||!safe(company,160))return json({ok:false,error:'El teléfono o la empresa tienen demasiados caracteres.'},400);
   if(!SERVICES.has(service))return json({ok:false,error:'Selecciona un servicio válido en el desplegable.'},400);
   if(!safe(message,2400)||message.length<10)return json({ok:false,error:'Describe tu consulta con al menos 10 caracteres.'},400);
-  if(body.consent!==true)return json({ok:false,error:'Marca la casilla obligatoria para responder a tu consulta.'},400);
+  if(body.consent!==true)return json({ok:false,error:'Confirma que has leído la información de privacidad.'},400);
   if(!token||token.length>2048)return json({ok:false,error:'Completa la verificación de seguridad.'},400);
   const remoteIp=request.headers.get('CF-Connecting-IP')||'unknown';
   let verification;

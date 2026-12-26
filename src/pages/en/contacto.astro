@@ -158,7 +158,7 @@ const services=[
               </div>
               <label class="sb-contact__consent">
                 <input type="checkbox" name="understood" required/>
-                <span>I authorize SouthBear Studio to use my details to respond to this enquiry. <strong>Your message will be sent by email and will not be stored in this website's database.</strong></span>
+                <span>I have read the <a href="/en/legal/privacidad/" target="_blank" rel="noopener noreferrer">privacy policy</a> and information about how my data is processed.</span>
               </label>
               <label class="sb-contact__consent">
                 <input type="checkbox" name="promotions"/>
@@ -168,7 +168,7 @@ const services=[
                 <button class="sb-contact__submit" type="submit" disabled>Checking availability… <span aria-hidden="true">↗</span></button>
                 <button class="sb-contact__copy" id="sb-contact-copy" type="button">Copy message</button>
               </div>
-              <p class="sb-contact__microcopy">Form details are sent to info@southbearstudio.com through an email delivery provider. You can exercise your data rights by writing to that address. If you opt in to marketing, we will retain only your name, email, phone and company or brand for that purpose until you withdraw consent. We will never store your message or requested service.</p>
+              <p class="sb-contact__microcopy">Controller: José Francisco Coll Vegara (SouthBear Studio). Purpose: respond to your enquiry and prepare a quote if requested. Legal basis: pre-contractual steps or legitimate interest; optional consent for marketing. Recipients: email and security providers. Exercise your rights at info@southbearstudio.com. Details in the <a href="/en/legal/privacidad/" target="_blank" rel="noopener noreferrer">privacy policy</a>.</p>
               <p id="sb-contact-status" class="sb-contact__status" role="status" aria-live="polite"></p>
             </form>
           </div>
@@ -273,6 +273,7 @@ const services=[
   .sb-contact__consent{display:flex;align-items:start;gap:10px;margin-top:22px;cursor:pointer}
   .sb-contact__consent input{margin-top:3px;width:17px;height:17px;accent-color:#dfff9d;flex-shrink:0}
   .sb-contact__consent>span{font-size:11px;line-height:1.65;color:#bdc2c7}
+  .sb-contact__consent a,.sb-contact__microcopy a{color:inherit;text-decoration:underline;text-underline-offset:3px}
   .sb-contact__consent strong{font-weight:680;color:#f2f2f5}
   .sb-contact__send-group{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}
   .sb-contact__submit{flex:1;min-width:210px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-radius:13px;padding:17px 19px;border:1px solid #fff;background:#f5f5f7;color:#101414;font-size:13px;font-weight:750;transition:background .18s,transform .18s}

@@ -5,6 +5,7 @@ import '@fontsource-variable/inter/wght.css';
 import '@fontsource-variable/inter/wght-italic.css';
 import '../styles/global.css';
 import '../styles/kolibri-shell.css';
+import CookiePreferences from '../components/CookiePreferences.astro';
 import {site} from '../data/site.js';
 import {catalog} from '../data/catalog.js';
 const {
@@ -159,11 +160,19 @@ const isCurrentCategory = (url) => {
           <li class="sb-footer-tool"><span class="sb-footer-tool-logo sb-footer-tool-logo--hostalia" role="img" aria-label="Hostalia"></span></li>
         </ul>
       </div>
+      <nav class="container sb-footer-legal" aria-label={lang==='en'?'Legal information':'Información legal'}>
+        <a href={route('/legal/aviso-legal')}>{lang==='en'?'Legal notice':'Aviso legal'}</a>
+        <a href={route('/legal/privacidad')}>{lang==='en'?'Privacy':'Privacidad'}</a>
+        <a href={route('/legal/cookies')}>{lang==='en'?'Cookie policy':'Política de cookies'}</a>
+        <a href={route('/legal/presupuestos')}>{lang==='en'?'Enquiries and quotes':'Solicitudes y presupuestos'}</a>
+        <button type="button" data-sb-preferences>{lang==='en'?'Cookie preferences':'Preferencias de cookies'}</button>
+      </nav>
       <div class="container sb-footer-bottom">
         <span>© {new Date().getFullYear()} SOUTHBEAR STUDIO. {lang==='en'?'All rights reserved.':'Todos los derechos reservados.'}</span>
         <a href={route('/')} aria-label="Volver al inicio">{lang==='en'?'Ideas that leave a mark.':'Ideas que dejan huella.'} <span aria-hidden="true">↗</span></a>
       </div>
     </footer>
+    <CookiePreferences lang={lang}/>
     {!landing && (
       <script>
         const header = document.querySelector('.site-header.southbear-nav');
@@ -303,3 +312,10 @@ const isCurrentCategory = (url) => {
     </script>
   </body>
 </html>
+<style>
+.sb-footer-legal{display:flex;flex-wrap:wrap;gap:12px 24px;padding-top:22px;padding-bottom:22px;border-top:1px solid #8883;align-items:center;font-size:12px}
+.sb-footer-legal a,.sb-footer-legal button{color:inherit;opacity:.8;text-decoration:none}
+.sb-footer-legal button{border:0;background:transparent;padding:0;font:inherit;cursor:pointer;text-align:left}
+.sb-footer-legal a:hover,.sb-footer-legal button:hover,.sb-footer-legal a:focus-visible,.sb-footer-legal button:focus-visible{opacity:1;text-decoration:underline}
+@media(max-width:600px){.sb-footer-legal{gap:12px 18px;font-size:11px}}
+</style>

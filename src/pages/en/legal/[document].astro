@@ -1,0 +1,7 @@
+---
+import LegalDocument from '../../../components/LegalDocument.astro';
+import {legalKeys} from '../../../data/legal.js';
+export function getStaticPaths(){return legalKeys.map(document=>({params:{document}}));}
+const {document}=Astro.params;
+---
+<LegalDocument document={document} lang="en"/>

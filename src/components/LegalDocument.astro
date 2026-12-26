@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import {legalDocuments} from '../data/legal.js';
+const {document,lang='es'}=Astro.props;
+const dict=lang==='en'?legalDocuments.en:legalDocuments.es;
+const doc=dict[document];
+const base=lang==='en'?'/en/legal/':'/legal/';
+---
+<Base title={doc.title} description={doc.intro} lang={lang}>
+  <section class="container page-head sb-legal-head">
+    <div class="eyebrow">SOUTHBEAR STUDIO / {lang==='en'?'LEGAL':'INFORMACIÓN LEGAL'}</div>
+    <h1>{doc.title}.</h1>
+    <p class="lead">{doc.intro}</p>
+  </section>
+  <div class="container sb-legal">
+    <nav aria-label={lang==='en'?'Legal documents':'Documentos legales'} class="sb-legal-nav">
+      {Object.entries(dict).map(([key,item])=><a href={base+key+'/'} aria-current={key===document?'page':undefined}>{item.title}</a>)}
+      <a href="mailto:info@southbearstudio.com">{lang==='en'?'Contact':'Contacto'} ↗</a>
+    </nav>
+    <article class="sb-legal-content">
+      <p class="sb-legal-date">{lang==='en'?'Last updated: 26 December 2026':'Última actualización: 26 de diciembre de 2026'}</p>
+      {doc.sections.map(([heading,paragraph])=><section><h2>{heading}</h2><p>{paragraph}</p></section>)}
+      {document==='cookies' && <div class="sb-legal-actions"><button type="button" class="button secondary" data-sb-preferences>{lang==='en'?'Cookie preferences':'Preferencias de cookies'}</button><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">{lang==='en'?'Google privacy policy':'Política de privacidad de Google'} ↗</a></div>}
+      {document==='privacidad' && <div class="sb-legal-actions"><a href="mailto:info@southbearstudio.com">{lang==='en'?'Exercise your rights':'Ejercer tus derechos'} ↗</a><a href="https://www.aepd.es/" target="_blank" rel="noopener noreferrer">AEPD ↗</a></div>}
+    </article>
+  </div>
+</Base>
+<style>
+  .sb-legal-head{padding-bottom:clamp(28px,5vw,64px)}
+  .sb-legal{display:grid;grid-template-columns:minmax(170px,230px) minmax(0,760px);gap:clamp(30px,7vw,100px);padding-bottom:clamp(64px,9vw,140px)}
+  .sb-legal-nav{align-self:start;display:grid;gap:8px;position:sticky;top:110px}
+  .sb-legal-nav a{padding:10px 12px;border-radius:8px;font-size:14px;text-decoration:none;color:inherit}
+  .sb-legal-nav a[aria-current=page]{background:#DDFF9A;color:#121712;font-weight:650}
+  .sb-legal-content{line-height:1.75;min-width:0}
+  .sb-legal-content section{padding:22px 0;border-top:1px solid #8883}
+  .sb-legal-content section h2{font-size:clamp(19px,2.1vw,25px);line-height:1.3;margin:0 0 12px;font-weight:650}
+  .sb-legal-content section p{margin:0;font-size:15px;overflow-wrap:anywhere}
+  .sb-legal-date{font-size:12px;opacity:.72;margin:0 0 20px}
+  .sb-legal-actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:22px}
+  @media(max-width:720px){.sb-legal{grid-template-columns:1fr;gap:24px}.sb-legal-nav{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>

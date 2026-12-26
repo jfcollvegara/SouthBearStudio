@@ -1,7 +1,7 @@
 ---
 const {videoId = 'Is4DZ8VzxeI', posterSrc} = Astro.props;
 const watchUrl = 'https://www.youtube.com/watch?v=' + videoId;
-const poster = posterSrc || ('https://i.ytimg.com/vi/' + videoId + '/maxresdefault.jpg');
+const poster = posterSrc || '/proyectos/cabo-de-gata/portada-film.webp';
 ---
 <div class:list={["sb-film", {"sb-film--custom-poster": Boolean(posterSrc)}]} data-film-id={videoId}>
   <a class="sb-film__poster" href={watchUrl} aria-label="Reproducir Cabo de Gata">
@@ -9,6 +9,7 @@ const poster = posterSrc || ('https://i.ytimg.com/vi/' + videoId + '/maxresdefau
     <span class="sb-film__play" aria-hidden="true"><span></span></span>
     <span class="sb-film__format">4K · 01:31</span>
   </a>
+  {posterSrc && <a class="sb-film__external" href={watchUrl} target="_blank" rel="noopener noreferrer">Ver en YouTube ↗</a>}
 </div>
 <style>
   .sb-film{width:100%;aspect-ratio:16/9;position:relative;background:#141a16;overflow:hidden}
@@ -21,28 +22,48 @@ const poster = posterSrc || ('https://i.ytimg.com/vi/' + videoId + '/maxresdefau
   .sb-film__play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(54px,7vw,100px);aspect-ratio:1;border:1px solid #ffffffb3;border-radius:50%;display:grid;place-items:center;background:#111a;backdrop-filter:blur(12px);transition:background .25s,color .25s;color:#fff}
   .sb-film__play span{width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid currentColor;margin-left:4px}
   .sb-film__poster:hover .sb-film__play,.sb-film__poster:focus-visible .sb-film__play{background:#DDFF9A;color:#111}
+  .sb-film__external{position:absolute;left:clamp(12px,2vw,26px);bottom:clamp(12px,2vw,26px);padding:7px 10px;background:#111b;color:#fff;text-decoration:none;font-size:clamp(10px,1vw,14px);z-index:1}
   .sb-film__format{position:absolute;right:clamp(12px,2vw,26px);bottom:clamp(12px,2vw,26px);padding:7px 10px;background:#111b;color:#fff;font-size:clamp(11px,1vw,15px);font-weight:600;letter-spacing:.04em}
   @media(prefers-reduced-motion:reduce){.sb-film__poster img,.sb-film__play{transition:none}}
 </style>
 <script>
+  import {getCookieChoice,requestCookiePreferences} from '../scripts/cookie-preferences.js';
   document.querySelectorAll<HTMLElement>('[data-film-id]').forEach((container) => {
-    const poster = container.querySelector<HTMLAnchorElement>('.sb-film__poster');
-    if (!poster) return;
-    poster.addEventListener('click', (event) => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
-      event.preventDefault();
-      const id = container.dataset.filmId;
-      if (!id || !/^[a-zA-Z0-9_-]{11}$/.test(id)) return;
-      const player = document.createElement('iframe');
-      player.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&playsinline=1&rel=0';
-      player.title = poster.getAttribute('aria-label') || 'Cabo de Gata';
-      player.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen; web-share';
-      player.allowFullscreen = true;
-      player.referrerPolicy = 'strict-origin-when-cross-origin';
-      player.style.cssText = 'display:block;width:100%;height:100%;border:0';
+    const poster=container.querySelector<HTMLAnchorElement>('.sb-film__poster');
+    const external=container.querySelector<HTMLAnchorElement>('.sb-film__external');
+    if(!poster)return;
+    let player:HTMLIFrameElement|null=null;
+    function play(){
+      if(player||getCookieChoice()!=='allow')return;
+      const id=container.dataset.filmId;
+      if(!id||!/^[_a-zA-Z0-9-]{11}$/.test(id))return;
+      player=document.createElement('iframe');
+      player.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0';
+      player.title=poster!.getAttribute('aria-label')||'Cabo de Gata';
+      player.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen; web-share';
+      player.allowFullscreen=true;
+      player.referrerPolicy='strict-origin-when-cross-origin';
+      player.style.cssText='display:block;width:100%;height:100%;border:0';
       container.classList.add('sb-film--playing');
-      container.replaceChildren(player);
+      poster!.style.display='none';
+      if(external)external.style.display='none';
+      container.append(player);
       player.focus();
+    }
+    function stop(){
+      if(!player)return;
+      player.remove();player=null;
+      container.classList.remove('sb-film--playing');
+      poster!.style.display='';
+      if(external)external.style.display='';
+    }
+    poster.addEventListener('click',event=>{
+      if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button!==0)return;
+      event.preventDefault();
+      if(getCookieChoice()==='allow')play();
+      else requestCookiePreferences(play);
     });
+    window.addEventListener('sb:cookie-change',event=>{if((event as CustomEvent).detail==='deny')stop();});
+    window.addEventListener('storage',event=>{if(event.key==='sb-cookie-choice-v1'&&getCookieChoice()!=='allow')stop();});
   });
 </script>

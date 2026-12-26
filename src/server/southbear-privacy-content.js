@@ -167,8 +167,8 @@ export const privacyDocuments=[
         "Finalidad: gestionar derechos RGPD, documentar brechas y controles. Interesados: solicitantes y afectados. Datos mínimos: referencia, fecha, tipo, actuaciones, resultado, evidencia imprescindible. Base: art. 6.1.c RGPD (arts. 5.2, 12, 30, 33) y 6.1.f para seguridad. Destinatarios: D1 y autoridades cuando corresponda. Conservación: plazo necesario para acreditar la actuación y posibles responsabilidades; revisar al cerrar y limitar acceso. Usar referencias en lugar de nombres completos cuando sea posible."
       ],
       [
-        "Transferencias y encargados · pendiente de verificación",
-        "Proveedores concretos identificados: Cloudflare y Hostalia; verificar Google, WhatsApp y Supabase según uso real. Registrar ubicación, subencargados y mecanismo del capítulo V RGPD, si procede, con evidencia de contrato aplicable. No se presupone que la existencia de un DPA acredite por sí sola el cumplimiento. No consta DPD obligatorio para la actividad descrita; reevaluar si cambia el alcance."
+        "Transferencias y encargados · revisión documental 26/12/2026",
+        "Cloudflare: D1 de producción en jurisdicción UE comprobada por API; otros servicios globales sujetos al DPA estándar v6.4 incorporado al SSA. Cloudflare Inc. figura activo en el registro DPF; SCC y garantías adicionales cuando correspondan. Hostalia: contrato general §13.5 revisado; condiciones particulares y ubicación de servicio pendientes. WhatsApp Business: titular confirma uso; términos de empresa, DPT y anexo de transferencias localizados (WhatsApp Ireland; DPF/SCC según flujo). Google Calendar: Gmail personal, mantenido por decisión expresa; pendiente resolver marco aplicable; YouTube es contenido externo opcional. Supabase: no aplicable al SouthBear actual, sin acceso a datos de otros proyectos. Reabrir revisión si cambia cualquier proveedor. No supone certificar el cumplimiento integral. Ver expediente de proveedores y tareas asociadas."
       ]
     ]
   },
@@ -326,27 +326,31 @@ export const privacyDocuments=[
   {
     "id": "providers",
     "title": "Expediente de proveedores y transferencias",
-    "intro": "Documentos oficiales localizados. El expediente se completa con las condiciones efectivamente aceptadas en cada cuenta. No se ha firmado ni verificado ninguna adhesión por este panel.",
+    "intro": "Revisión documental realizada el 26/12/2026. Cloudflare y WhatsApp Business cuentan con términos estándares de tratamiento revisados; Supabase no aplica al alcance actual. Hostalia tiene cláusulas generales localizadas pero faltan condiciones particulares de la cuenta. Google Calendar personal se mantiene por decisión del titular, con revisión pendiente. No se han aceptado nuevos contratos ni se ha certificado el cumplimiento integral.",
     "sections": [
       [
         "Cloudflare",
-        "DPA oficial: https://www.cloudflare.com/cloudflare-customer-dpa/ · SCC: https://www.cloudflare.com/cloudflare-customer-scc/ · revisar acuerdo de cuenta y servicios Pages, D1, Access y Turnstile. Guardar versión, fecha, alcance, subencargados, ubicación y mecanismo aplicable."
+        "26/12/2026 — Revisado el marco contractual estándar. La zona southbearstudio.com está activa en plan Free Website; Pages utiliza D1 de producción con jurisdicción eu, confirmada por API (solo la base de datos queda localizada en la UE, no todo el tráfico/soporte). SSA §6.1 incorpora el DPA v6.4 (03/04/2026), aplicable al contrato estándar sin firma separada. El DPA regula instrucciones, confidencialidad, subencargados y transferencias; DPF de Cloudflare Inc. activo según registro oficial consultado, con SCC de respaldo según corresponda. Documentos: https://www.cloudflare.com/terms/ | https://www.cloudflare.com/cloudflare-customer-dpa/ | https://www.cloudflare.com/cloudflare-customer-scc/ | https://www.cloudflare.com/gdpr/subprocessors/ | https://www.dataprivacyframework.gov/participant/5666 | https://developers.cloudflare.com/d1/configuration/data-location/ . Verificación del marco estándar y configuración, no certificación integral ni copia de aceptación individual; revisar si existe acuerdo particular o cambian proveedores."
       ],
       [
         "Hostalia",
-        "https://www.hostalia.com/legal/terminos-y-condiciones/ · apartado 13.5 sobre datos responsabilidad del cliente. Comprobar entidad contratante y condiciones particulares del correo, copias, soporte y transferencias. Guardar contrato aplicable y contacto."
+        "26/12/2026 — Se ha revisado el contrato general público Hostalia/acens (Telefónica Soluciones), sección 13.5: instrucciones, confidencialidad, seguridad, subcontratación, asistencia, devolución/supresión y auditoría. La sección 1 incorpora condiciones generales al contratar y §22 da prioridad a condiciones particulares. Confirmado el uso del correo Hostalia en SouthBear; falta obtener orden/contrato o factura que identifique el plan real y condiciones particulares aplicables, confirmar localización y subencargados; no se presume la aceptación de una versión concreta. Documentos: https://www.hostalia.com/legal/terminos-y-condiciones/ | https://www.acens.com/corporativo/informacion-sobre-el-rgpd/ | https://www.acens.com/corporativo/politicas-y-condiciones-de-uso/ | https://static.acens.com/legal/condiciones-particulares-correo-cloud-office-y-correo-profesional.pdf (solo si corresponde al plan contratado). No se necesita contratar otro servicio; solicitar copia del contrato vigente."
       ],
       [
         "Supabase",
-        "https://supabase.com/legal/customer-resources/data-processing-addendum · comprobar primero si se usa para datos reales de SouthBear. Si procede, registrar región y alcance, DPA y subencargados. No declarar un tratamiento que no exista."
+        "26/12/2026 — El conector Supabase solo muestra un proyecto de HyperDrive, ajeno a este expediente; el panel y contacto de SouthBear usan Cloudflare D1 de producción y no se identificó un proyecto Supabase de SouthBear. No procede tratar Supabase como encargado actual de SouthBear en el alcance revisado. Si se usa en un futuro proyecto con datos reales, reabrir esta tarea y verificar región, contrato y subencargados. DPA oficial de referencia: https://supabase.com/legal/customer-resources/data-processing-addendum | https://supabase.com/terms . No se ha accedido a bases de datos de HyperDrive."
       ],
       [
-        "Google y WhatsApp",
-        "Google: https://policies.google.com/privacy · WhatsApp: https://www.whatsapp.com/legal/ · revisar cuenta, producto, rol (encargado o responsable independiente), términos y garantías. Enlaces externos voluntarios no se tratan como si fueran todos encargados del estudio."
+        "Google Calendar y YouTube",
+        "26/12/2026 — El titular confirma que el calendario de citas usa una cuenta Gmail gratuita (personal) y solicita mantenerlo mientras se revisa solución. No se ha acreditado un contrato de encargado para el uso comercial de ese calendario; el CDPA de Google cubre Google Workspace/Cloud Identity o Cloud Platform, no se presume aplicable al Gmail personal. El enlace se mantiene por decisión expresa, sin cambios. Limitar citas a datos imprescindibles; evitar notas sensibles y contenidos de clientes. Revisar alternativa por correo Hostalia/calendario profesional o Workspace con CDPA si procede; no se ha contratado nada. YouTube es un contenido externo opcional bloqueado hasta permiso y no debe confundirse con un servicio Workspace. Fuentes: https://policies.google.com/privacy | https://cloud.google.com/terms/data-processing-addendum/ | https://knowledge.workspace.google.com/admin/compliance/privacy-compliance-and-records-for-google-workspace-and-cloud-identity . Pendiente resolver el calendario y documentar rol/transferencias; no se afirma que su uso sea automáticamente ilícito."
       ],
       [
-        "Plantilla de evidencia",
-        "Proveedor / servicio / rol / datos / responsables / versión y fecha del contrato / enlace o ubicación privada de la copia / países / garantía y evaluación aplicable / subencargados / medidas / fecha de revisión / resultado. El contrato de encargo es obligatorio cuando corresponda; no basta un enlace a su política de privacidad."
+        "WhatsApp Business",
+        "26/12/2026 — El titular confirma WhatsApp Business App. Términos vigentes 23/09/2026: se aceptan mediante uso/descarga; WhatsApp Ireland Limited es contraparte en EEE y actúa como encargado sobre datos de contactos en el ámbito de los términos; para otros datos puede actuar con fines propios. Los términos incorporan DPT 22/08/2025 y anexo de transferencias para WhatsApp LLC/Meta, con DPF o mecanismos alternativos reconocidos. Registro DPF consultado: WhatsApp LLC activo y Meta Platforms activo con recertificación en revisión. Fuentes: https://www.whatsapp.com/legal/WhatsApp-Terms-for-WhatsApp-Business-App | https://www.whatsapp.com/legal/business-data-processing-terms | https://www.whatsapp.com/legal/business-data-transfer-addendum | https://www.dataprivacyframework.gov/participant/7735 | https://www.dataprivacyframework.gov/participant/4452 . Revisión contractual documentada; pendiente verificar ajustes reales (2FA, copia de seguridad cifrada o desactivada, sincronización mínima de contactos y baja/retención); no se ha aceptado ni modificado ningún contrato o ajuste."
+      ],
+      [
+        "Próxima revisión",
+        "Conservar las condiciones específicas del servicio, verificar subencargados, ubicaciones, alcance y medidas efectivas, y revisar las garantías si cambian las certificaciones o el servicio. En el caso de Hostalia, solicitar contrato/orden y condiciones particulares. Para Google Calendar, valorar correo/calendario profesional o Google Workspace sin contratar nada sin aprobación. Para WhatsApp, comprobar autenticación, sincronización de contactos, copias y conservación."
       ]
     ]
   }

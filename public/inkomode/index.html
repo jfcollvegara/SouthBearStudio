@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive,nosnippet"><title>INKOMODE — Serigrafía independiente</title>
-<link rel="stylesheet" href="/inkomode/style.css"><script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('inkomode-intro-v1')){sessionStorage.setItem('inkomode-intro-v1','1');document.documentElement.classList.add('ink-intro')}}catch(e){}</script><style>.ink-hero{aspect-ratio:16/9}
+<link rel="stylesheet" href="/inkomode/style.css"><script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('ink-intro')</script><style>.ink-hero{aspect-ratio:16/9}
 .ink-art{width:100%;height:100%;position:relative}
 .ink-art svg{display:block;width:100%;height:100%;overflow:visible}
 .ink-intro-cover,.ink-intro-skip{display:none}
@@ -72,21 +72,32 @@ html.ink-intro{overflow:hidden;scroll-behavior:auto}
 <footer class="foot"><span>© INKOMODE 2026</span><span>Prototipo · Productos y precios de muestra · Sin ventas reales</span><a href="#inicio">Volver arriba ↑</a></footer></div>
 <dialog id="drawer" class="drawer" aria-label="Carrito de compra"><div class="drawer-head"><h2>Carrito.</h2><button id="closeBag" aria-label="Cerrar carrito">✕</button></div><div id="lines"></div><div class="total"><span>Total</span><span id="total">0,00 €</span></div><button class="checkout" disabled>Finalizar compra</button><p class="note">Tienda de prueba. No se realizan pedidos ni cobros.</p></dialog>
 <script src="/inkomode/shop.js"></script><script>(()=>{
- const root=document.documentElement;
- if(!root.classList.contains('ink-intro'))return;
- const hero=document.querySelector('.ink-hero'),art=hero.querySelector('.ink-art'),cover=document.querySelector('.ink-intro-cover'),skip=document.querySelector('.ink-intro-skip');
+ const root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ let stop=null;
+ function play(){
+ if(reduce.matches){root.classList.remove('ink-intro');return}
+ if(stop)stop();
+ root.classList.add('ink-intro');
+ const hero=document.querySelector('.ink-hero'),art=hero.querySelector('.ink-art');
+ let cover=document.querySelector('.ink-intro-cover'),skip=document.querySelector('.ink-intro-skip');
+ if(!cover){cover=document.createElement('div');cover.className='ink-intro-cover';cover.setAttribute('aria-hidden','true');document.body.prepend(cover)}
+ if(!skip){skip=document.createElement('button');skip.className='ink-intro-skip';skip.type='button';skip.textContent='Saltar introducción ↗';document.body.prepend(skip)}
  const controls=document.querySelectorAll('.mast,aside,.hero-note,.foot');
  controls.forEach(n=>n.inert=true);
  let timer,finished=false,moving=false,animation;
- const clear=()=>{if(finished)return;finished=true;clearTimeout(timer);if(animation)animation.cancel();root.classList.remove('ink-intro');art.removeAttribute('style');cover.remove();skip.remove();controls.forEach(n=>n.inert=false);document.removeEventListener('keydown',key);window.removeEventListener('resize',clear);};
+ const clear=()=>{if(finished)return;finished=true;clearTimeout(timer);if(animation)animation.cancel();root.classList.remove('ink-intro');art.removeAttribute('style');cover.remove();skip.remove();controls.forEach(n=>n.inert=false);document.removeEventListener('keydown',key);window.removeEventListener('resize',clear);stop=null};
  const key=e=>{if(e.key==='Escape')clear()};
  const settle=()=>{if(finished||moving)return;moving=true;
  const a=art.getBoundingClientRect(),b=hero.getBoundingClientRect();
  Object.assign(art.style,{left:'0',top:'0',transform:'none',width:a.width+'px',height:a.height+'px'});
  cover.style.opacity='0';skip.style.visibility='hidden';
- if(!art.animate){clear();return;}
+ if(!art.animate){clear();return}
  animation=art.animate([{left:a.left+'px',top:a.top+'px',width:a.width+'px',height:a.height+'px'},{left:b.left+'px',top:b.top+'px',width:b.width+'px',height:b.height+'px'}],{duration:760,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'});
  animation.onfinish=clear;timer=setTimeout(clear,1000);
  };
- skip.onclick=clear;document.addEventListener('keydown',key);window.addEventListener('resize',clear,{once:true});timer=setTimeout(settle,2450);
+ stop=clear;skip.onclick=clear;document.addEventListener('keydown',key);window.addEventListener('resize',clear,{once:true});timer=setTimeout(settle,2450);
+ }
+ play();
+ addEventListener('pagehide',()=>{if(stop)stop()});
+ addEventListener('pageshow',e=>{if(e.persisted)play()});
 })();</script></body></html>
